@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-architectural: var(--font-cormorant), Georgia, serif;
+  --font-tech: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans-body: var(--font-plus-jakarta), system-ui, sans-serif;
+  --font-headline: var(--font-sora), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-label: var(--font-jetbrains-mono), monospace;
+
+  --color-background: #0c0f17;
+  --color-surface: #0c0f17;
+  --color-surface-card: #131a27;
+  --color-borderDark: #1f2a3e;
+  --color-borderDarker: #141c2c;
+  --color-onSurface: #f0f6fc;
+  --color-onSurfaceMuted: #94a3b8;
+  --color-onSurfaceSubtle: #64748b;
+}
+
+:root {
+  --font-cormorant: "Cormorant Garamond";
+  --font-space-grotesk: "Space Grotesk";
+  --font-plus-jakarta: "Plus Jakarta Sans";
+  --font-sora: "Sora";
+  --font-inter: "Inter";
+  --font-jetbrains-mono: "JetBrains Mono";
+  --accent-champagne: #dfc89f;
+  --accent-champagne-light: #f5e6c8;
+  --accent-champagne-dim: #c5a874;
+  --accent-champagne-dark: #8c7247;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #0c0f17;
+  color: #f0f6fc;
+  overscroll-behavior-y: none;
+  overflow-x: clip;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080b12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f2a3e;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8c7247;
+}
+
+.font-architectural {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.font-tech {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+}
+
+.font-sans-body {
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+}
+
+.font-headline {
+  font-family: var(--font-sora), system-ui, sans-serif;
+}
+
+.font-label {
+  font-family: var(--font-jetbrains-mono), monospace;
+}
+
+@keyframes floatWhatsApp {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 10px 25px -4px rgba(37, 211, 102, 0.45),
+      0 0 20px 2px rgba(37, 211, 102, 0.3);
+  }
+  50% {
+    box-shadow: 0 16px 32px -4px rgba(37, 211, 102, 0.6),
+      0 0 30px 6px rgba(37, 211, 102, 0.45);
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes panelSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-float-whatsapp {
+  animation: floatWhatsApp 3.5s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+.animate-hero-fade {
+  animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-panel-in {
+  animation: panelSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-in {
+  animation: modalFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gallery-item:hover {
+  border-color: rgba(223, 200, 159, 0.55);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7), 0 0 25px rgba(223, 200, 159, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float-whatsapp,
+  .animate-pulse-glow,
+  .animate-hero-fade,
+  .animate-panel-in,
+  .animate-modal-in,
+  .animate-pulse,
+  .animate-ping,
+  .animate-bounce {
+    animation: none !important;
+  }
+}
