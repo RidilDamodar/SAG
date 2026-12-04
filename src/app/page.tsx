@@ -11,10 +11,7 @@ import {
   Grid,
   Hammer,
   Layers,
-  Leaf,
-  Mountain,
   Quote,
-  Shield,
   Sun,
   Wrench,
 } from "lucide-react";
@@ -47,7 +44,7 @@ export default function HomePage() {
       {/* 1. CINEMATIC HERO */}
       <section
         id="home"
-        className="relative w-full min-h-[calc(100svh)] -mt-20 flex flex-col justify-between overflow-hidden border-b border-[#1f2a3e] bg-[#0c0f17] pt-20"
+        className="relative w-full min-h-[100svh] -mt-14 flex flex-col justify-between overflow-hidden border-b border-[#1f2a3e] bg-[#0c0f17] pt-14"
       >
         <div className="absolute inset-0 z-0 overflow-hidden">
           <Image
@@ -56,36 +53,37 @@ export default function HomePage() {
             fill
             preload
             sizes="100vw"
-            className="object-cover object-center brightness-[0.86] contrast-[1.05] scale-[1.03]"
+            className="object-cover object-[24%_center] sm:object-center brightness-[0.96] sm:brightness-[0.88] contrast-[1.06] sm:scale-[1.02]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0c0f17]/95 via-[#0c0f17]/75 to-[#0c0f17]/25 lg:w-[74%]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0c0f17] via-transparent to-[#0c0f17]/65" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0c0f17]/25 via-[#0c0f17]/50 to-[#0c0f17]/90 lg:bg-none" />
+          <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#0c0f17]/95 via-[#0c0f17]/75 to-[#0c0f17]/25 lg:w-[74%]" />
+          <div className="hidden lg:block absolute inset-0 bg-gradient-to-t from-[#0c0f17] via-transparent to-[#0c0f17]/55" />
           <div className="absolute inset-0 pointer-events-none opacity-15 bg-[radial-gradient(#dfc89f_1px,transparent_1px)] [background-size:32px_32px]" />
         </div>
 
-        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16 lg:py-20 flex-1 flex flex-col justify-center">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-12 py-8 sm:py-16 lg:py-20 flex-1 flex flex-col justify-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-9 xl:col-span-8 flex flex-col justify-center max-w-2xl">
               <div
                 style={{ animationDelay: "40ms" }}
-                className="animate-hero-fade inline-flex items-center gap-2.5 bg-[#0c0f17]/80 hover:bg-[#0c0f17]/95 border border-white/20 backdrop-blur-xl px-3.5 py-1.5 rounded-full w-fit mb-6 shadow-lg transition-colors"
+                className="animate-hero-fade inline-flex items-center gap-2 sm:gap-2.5 bg-[#0c0f17]/75 hover:bg-[#0c0f17]/95 border border-white/20 backdrop-blur-xl px-3 sm:px-3.5 py-1.5 rounded-xl sm:rounded-full w-fit mb-5 sm:mb-6 shadow-lg transition-colors"
               >
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
-                <span className="font-tech text-[10px] tracking-[0.2em] sm:tracking-[0.25em] text-white uppercase font-bold leading-tight">
+                <span className="font-tech text-[9px] sm:text-[10px] tracking-[0.13em] sm:tracking-[0.25em] text-white uppercase font-bold leading-snug">
                   SPECIALIZED ALUMINIUM GLAZING &amp; STEEL ENGINEERING
                 </span>
               </div>
 
               <div
                 style={{ animationDelay: "120ms" }}
-                className="animate-hero-fade relative mb-6"
+                className="animate-hero-fade relative mb-5 sm:mb-6"
               >
-                <h1 className="font-architectural text-[32px] sm:text-5xl md:text-6xl lg:text-[68px] uppercase tracking-tight text-white leading-[1.08] font-bold drop-shadow-md">
+                <h1 className="font-architectural text-[30px] sm:text-5xl md:text-6xl lg:text-[68px] uppercase tracking-tight text-white leading-[1.08] font-bold drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
                   <span className="block tracking-[0.025em] text-white">
                     ENGINEERING THE FUTURE
                   </span>
                   <span className="block tracking-[0.02em] font-light text-slate-100 mt-1">
-                    <span className="mr-3">OF</span>
+                    <span className="mr-2.5 sm:mr-3">OF</span>
                     <span className="italic font-serif lowercase text-[#ebd5ab] font-normal">
                       architecture.
                     </span>
@@ -95,7 +93,7 @@ export default function HomePage() {
 
               <p
                 style={{ animationDelay: "200ms" }}
-                className="animate-hero-fade font-sans-body text-sm sm:text-base text-slate-200 max-w-xl mb-8 leading-relaxed font-normal border-l-2 border-[#dfc89f] pl-4 drop-shadow"
+                className="animate-hero-fade font-sans-body text-sm sm:text-base text-slate-100 sm:text-slate-200 max-w-xl mb-6 sm:mb-8 leading-relaxed font-normal border-l-2 border-[#dfc89f] pl-3.5 sm:pl-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]"
               >
                 Precision-engineered aluminium glazing and monumental structural
                 steel envelopes designed to transform bold architectural visions
@@ -104,84 +102,37 @@ export default function HomePage() {
 
               <div
                 style={{ animationDelay: "280ms" }}
-                className="animate-hero-fade flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-5 mb-10"
+                className="animate-hero-fade flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-5"
               >
                 <Link
                   href="/portfolio"
-                  className="min-h-[48px] px-6 sm:px-7 py-3.5 bg-slate-950/90 hover:bg-black text-[#f5e6c8] hover:text-white font-tech text-xs font-semibold uppercase tracking-[0.18em] rounded-full border border-white/20 hover:border-[#dfc89f] shadow-xl transition-all duration-300 flex items-center justify-center gap-3 group backdrop-blur-md"
+                  className="min-h-[46px] sm:min-h-[48px] px-6 sm:px-7 py-3 sm:py-3.5 bg-slate-950/90 hover:bg-black text-[#f5e6c8] hover:text-white font-tech text-xs font-semibold uppercase tracking-[0.18em] rounded-full border border-white/20 hover:border-[#dfc89f] shadow-xl transition-all duration-300 flex items-center justify-center gap-3 group backdrop-blur-md"
                 >
                   <span>Explore Portfolio</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <Link
                   href="/contact"
-                  className="min-h-[48px] inline-flex items-center justify-center gap-3 group cursor-pointer text-[#f5e6c8] hover:text-white px-6 sm:px-7 py-3.5 bg-white/10 hover:bg-white/20 font-tech text-xs font-semibold uppercase tracking-[0.18em] rounded-full border border-white/20 hover:border-[#dfc89f] shadow-xl transition-all duration-300 backdrop-blur-md"
+                  className="min-h-[46px] sm:min-h-[48px] inline-flex items-center justify-center gap-3 group cursor-pointer text-[#f5e6c8] hover:text-white px-6 sm:px-7 py-3 sm:py-3.5 bg-[#0c0f17]/45 sm:bg-white/10 hover:bg-white/20 font-tech text-xs font-semibold uppercase tracking-[0.18em] rounded-full border border-white/25 hover:border-[#dfc89f] shadow-xl transition-all duration-300 backdrop-blur-md"
                 >
                   <Wrench className="w-4 h-4 text-[#ebd5ab] group-hover:scale-110 transition-transform" />
                   <span>TECHNICAL INQUIRIES</span>
                 </Link>
               </div>
-
-              <div
-                style={{ animationDelay: "360ms" }}
-                className="animate-hero-fade grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 max-w-xl pt-5 border-t border-white/15"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center shrink-0 shadow-sm">
-                    <Shield className="w-4 h-4 text-[#ebd5ab]" />
-                  </div>
-                  <div className="flex flex-col min-w-0">
-                    <span className="font-tech text-xs font-bold text-white tracking-wide">
-                      Ultra Durable
-                    </span>
-                    <span className="font-sans-body text-[11px] text-slate-300 font-medium">
-                      Built to last
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center shrink-0 shadow-sm">
-                    <Leaf className="w-4 h-4 text-[#ebd5ab]" />
-                  </div>
-                  <div className="flex flex-col min-w-0">
-                    <span className="font-tech text-xs font-bold text-white tracking-wide">
-                      Lightweight
-                    </span>
-                    <span className="font-sans-body text-[11px] text-slate-300 font-medium">
-                      6063-T6 Alloy
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center shrink-0 shadow-sm">
-                    <Mountain className="w-4 h-4 text-[#ebd5ab]" />
-                  </div>
-                  <div className="flex flex-col min-w-0">
-                    <span className="font-tech text-xs font-bold text-white tracking-wide">
-                      All-Terrain
-                    </span>
-                    <span className="font-sans-body text-[11px] text-slate-300 font-medium">
-                      Seismic rated
-                    </span>
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
         </div>
 
-        <div className="relative z-10 w-full border-t border-white/10 bg-[#0c0f17]/90 backdrop-blur-md py-3.5">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left">
+        <div className="relative z-10 w-full border-t border-white/10 bg-[#0c0f17]/85 backdrop-blur-md py-3 sm:py-3.5">
+          <div className="max-w-7xl mx-auto px-4 pr-20 sm:px-6 lg:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5 sm:gap-2.5 text-left">
             <a
               href="#about"
-              className="inline-flex items-center gap-2 text-[#cbd5e1] hover:text-[#ebd5ab] transition-colors font-tech text-[10px] uppercase tracking-[0.22em] py-1"
+              className="inline-flex items-center gap-2 text-[#cbd5e1] hover:text-[#ebd5ab] transition-colors font-tech text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.22em] py-0.5 sm:py-1"
             >
               <ChevronDown className="w-4 h-4 text-[#dfc89f] animate-bounce" />
               <span>Scroll To Explore</span>
             </a>
-            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[#94a3b8] font-tech text-[10px] tracking-[0.18em]">
+            <div className="flex flex-wrap items-center justify-start sm:justify-center gap-x-2.5 sm:gap-x-3 gap-y-1 text-[#94a3b8] font-tech text-[9.5px] sm:text-[10px] tracking-[0.14em] sm:tracking-[0.18em]">
               <span>TOLERANCE: &lt; 0.5MM</span>
               <span className="text-[#dfc89f]">•</span>
               <span>EN 1090-2 EXC3 CERTIFIED</span>

@@ -38,7 +38,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <Navbar />
-        <main id="main-content" className="w-full pt-20 bg-[#0c0f17]">
+        <main id="main-content" className="w-full pt-14 bg-[#0c0f17]">
           {children}
         </main>
         <Footer />

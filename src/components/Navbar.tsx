@@ -12,10 +12,10 @@ export function SagLogo({ className = "h-9 w-auto" }: { className?: string }) {
     <Image
       src="/images/sag-logo.png"
       alt="SAG Brand Wordmark"
-      width={72}
-      height={36}
+      width={96}
+      height={48}
       preload
-      className={`${className} object-contain shrink-0 brightness-110 contrast-110`}
+      className={`${className} object-contain shrink-0 contrast-110 saturate-110`}
     />
   );
 }
@@ -43,6 +43,16 @@ const NAV_ITEMS = [
 export function Navbar() {
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -54,28 +64,41 @@ export function Navbar() {
   }, [drawerOpen]);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 transition-colors duration-300 bg-[#0c0f17]/90 backdrop-blur-md border-b border-[#1f2a3e]/80 shadow-[0_4px_24px_rgba(0,0,0,0.6)]">
-      <div className="h-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-4 sm:gap-6">
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 backdrop-blur-xl backdrop-saturate-150 border-b ${scrolled
+        ? "bg-white/88 border-slate-900/12 shadow-[0_10px_34px_-8px_rgba(12,15,23,0.42),inset_0_1px_0_rgba(255,255,255,0.95)]"
+        : "bg-gradient-to-b from-white/86 via-slate-50/80 to-white/74 border-white/60 shadow-[0_8px_28px_-6px_rgba(12,15,23,0.32),inset_0_1px_0_rgba(255,255,255,0.92)]"
+        }`}
+    >
+      {/* Subtle architectural glass specular sheen */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent opacity-90"
+      />
+
+      <div className="h-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-4 sm:gap-6">
         <Link
           href="/"
           onClick={() => setDrawerOpen(false)}
-          className="flex items-center gap-3 sm:gap-4 min-w-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dfc89f]/70 rounded-sm"
+          className="flex items-center gap-2.5 sm:gap-3.5 min-w-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c6b32]/60 rounded-lg py-0.5"
         >
-          <SagLogo className="h-8 sm:h-9 w-auto transition-transform duration-300 group-hover:scale-105" />
-          <div className="flex flex-col min-w-0 justify-center border-l border-[#1f2a3e] pl-3 sm:pl-4">
-            <span className="font-tech text-xs uppercase tracking-[0.25em] text-[#f4f4f5] font-semibold truncate">
+          <div className="flex items-center justify-center rounded-md bg-white/70 px-1.5 py-0.5 ring-1 ring-slate-900/8 shadow-[0_2px_8px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] transition-all duration-300 group-hover:bg-white/95 group-hover:shadow-[0_4px_12px_rgba(15,23,42,0.1)]">
+            <SagLogo className="h-7 sm:h-8 w-auto transition-transform duration-300 group-hover:scale-105" />
+          </div>
+          <div className="flex flex-col min-w-0 justify-center border-l border-slate-900/15 pl-2.5 sm:pl-3.5 leading-tight">
+            <span className="font-tech text-xs uppercase tracking-[0.25em] text-[#0c0f17] font-bold truncate">
               {SITE_META.brand}
             </span>
-            <span className="font-tech text-[10px] uppercase tracking-[0.18em] text-[#dfc89f] truncate hidden sm:inline">
+            <span className="font-tech text-[9.5px] uppercase tracking-[0.16em] text-[#7a5a24] font-medium truncate hidden sm:inline">
               {SITE_META.tagline}
             </span>
           </div>
         </Link>
 
-        <div className="flex items-center gap-4 lg:gap-8">
+        <div className="flex items-center gap-4 lg:gap-6">
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-7 xl:gap-8 font-tech text-xs tracking-[0.2em]"
+            className="hidden lg:flex items-center gap-2 xl:gap-3 font-tech text-xs tracking-[0.18em]"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = item.match(pathname);
@@ -84,11 +107,10 @@ export function Navbar() {
                   key={item.label}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`uppercase transition-colors relative py-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dfc89f]/70 rounded-sm ${
-                    isActive
-                      ? "text-[#dfc89f] font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1.5px] after:bg-[#dfc89f]"
-                      : "text-[#cbd5e1] hover:text-[#ebd5ab]"
-                  }`}
+                  className={`uppercase transition-all duration-200 relative px-3.5 py-1.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c6b32]/60 ${isActive
+                    ? "text-[#0c0f17] font-semibold bg-slate-900/[0.07] ring-1 ring-slate-900/12 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] after:absolute after:bottom-0.5 after:left-4 after:right-4 after:h-[2px] after:rounded-full after:bg-gradient-to-r after:from-[#b45309] after:via-[#8c6b32] after:to-[#1d4ed8]"
+                    : "text-slate-700 hover:text-[#0c0f17] hover:bg-white/70 hover:ring-1 hover:ring-slate-900/8"
+                    }`}
                 >
                   {item.label}
                 </Link>
@@ -101,9 +123,9 @@ export function Navbar() {
             aria-label={drawerOpen ? "Close Navigation Menu" : "Open Navigation Menu"}
             aria-expanded={drawerOpen}
             onClick={() => setDrawerOpen((prev) => !prev)}
-            className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-[#cbd5e1] hover:text-[#dfc89f] border border-transparent hover:border-[#1f2a3e] rounded-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dfc89f]/70"
+            className="lg:hidden min-w-[40px] min-h-[40px] flex items-center justify-center text-slate-800 hover:text-[#0c0f17] bg-white/65 hover:bg-white/95 border border-slate-900/12 rounded-lg shadow-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c6b32]/60"
           >
-            {drawerOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {drawerOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
@@ -113,11 +135,11 @@ export function Navbar() {
           <div
             aria-hidden="true"
             onClick={() => setDrawerOpen(false)}
-            className="lg:hidden fixed inset-0 top-20 bg-black/60 backdrop-blur-xs z-40"
+            className="lg:hidden fixed inset-0 top-14 bg-[#0c0f17]/45 backdrop-blur-sm z-40"
           />
           <nav
             aria-label="Mobile Navigation"
-            className="lg:hidden relative z-50 bg-[#0b1326] border-b border-[#1f2a3e] px-4 sm:px-6 py-5 flex flex-col gap-1.5 font-tech text-xs tracking-[0.2em] shadow-2xl animate-modal-in"
+            className="lg:hidden relative z-50 bg-white/92 backdrop-blur-2xl backdrop-saturate-150 border-b border-slate-900/12 px-4 sm:px-6 py-5 flex flex-col gap-1.5 font-tech text-xs tracking-[0.2em] shadow-[0_24px_48px_-12px_rgba(12,15,23,0.4)] animate-modal-in"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = item.match(pathname);
@@ -127,11 +149,10 @@ export function Navbar() {
                   href={item.href}
                   onClick={() => setDrawerOpen(false)}
                   aria-current={isActive ? "page" : undefined}
-                  className={`uppercase min-h-[44px] flex items-center px-3 rounded-md transition-colors ${
-                    isActive
-                      ? "text-[#dfc89f] font-semibold bg-[#dfc89f]/10 border-l-2 border-[#dfc89f]"
-                      : "text-[#f0f6fc] hover:text-[#dfc89f] hover:bg-white/5"
-                  }`}
+                  className={`uppercase min-h-[44px] flex items-center px-3.5 rounded-lg transition-colors ${isActive
+                    ? "text-[#0c0f17] font-semibold bg-slate-900/[0.07] border-l-2 border-[#8c6b32]"
+                    : "text-slate-700 hover:text-[#0c0f17] hover:bg-slate-900/[0.04]"
+                    }`}
                 >
                   {item.label}
                 </Link>
@@ -140,7 +161,7 @@ export function Navbar() {
             <Link
               href="/contact"
               onClick={() => setDrawerOpen(false)}
-              className="mt-3 min-h-[46px] px-4 py-3 bg-[#dfc89f]/15 text-[#ebd5ab] border border-[#dfc89f]/40 uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-[#dfc89f] hover:text-[#0c0f17] transition-colors font-semibold"
+              className="mt-3 min-h-[46px] px-4 py-3 rounded-lg bg-[#0c0f17] text-[#f5e6c8] border border-[#0c0f17] uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-[#1a2236] hover:text-white shadow-md transition-colors font-semibold"
             >
               <span>GET IN TOUCH</span>
               <ArrowRight className="w-4 h-4" />
