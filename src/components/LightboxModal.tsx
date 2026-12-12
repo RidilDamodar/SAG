@@ -93,7 +93,10 @@ export function LightboxModal({
           </button>
         )}
 
-        <div className="relative w-full h-full overflow-hidden bg-black/60 border border-[#1f2a3e] shadow-2xl">
+        <div
+          key={activeIndex}
+          className="relative w-full h-full overflow-hidden bg-black/60 border border-[#1f2a3e] shadow-2xl animate-lightbox-image"
+        >
           <Image
             src={current.image}
             alt={current.title}

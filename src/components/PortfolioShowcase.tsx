@@ -53,13 +53,21 @@ export function PortfolioShowcase({
     <div className="flex flex-col w-full text-[#f0f6fc]">
       <section
         id="portfolio"
-        className="relative w-full bg-[#0c0f17] border-b border-[#1f2a3e] py-14 sm:py-20"
+        className="relative w-full bg-[#0c0f17] border-b border-[#1f2a3e] py-14 sm:py-20 overflow-hidden"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none opacity-15 bg-[radial-gradient(#dfc89f_1px,transparent_1px)] [background-size:32px_32px] animate-blueprint-drift"
+        />
+        <div
+          aria-hidden="true"
+          className="hidden sm:block absolute -top-24 right-[10%] w-80 h-80 rounded-full bg-[#dfc89f]/[0.06] blur-[100px] pointer-events-none animate-ambient-orbit"
+        />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
           <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div>
               <div className="flex items-center gap-3 mb-2.5">
-                <span className="h-[1px] w-8 bg-[#dfc89f]" />
+                <span className="h-[1px] w-8 bg-[#dfc89f] animate-draw-x" />
                 <span className="font-tech text-[11px] text-[#dfc89f] tracking-[0.25em] uppercase font-semibold">
                   Project Portfolio
                 </span>
@@ -68,10 +76,11 @@ export function PortfolioShowcase({
                 Our Work. Our Signature.
               </h1>
               <p className="font-sans-body text-sm sm:text-base text-[#cbd5e1] max-w-xl mt-3 font-light leading-relaxed">
-                A showcase of architectural precision, monolithic steel frames,
-                and engineering craftsmanship across landmark commercial and
-                civic developments. Select any project to inspect full
-                engineering blueprints.
+                Explore our portfolio of architectural excellence, showcasing premium aluminium 
+                windows, doors, structural glazing, curtain wall façades and customised glazing solutions. 
+                Every project reflects our commitment to precision engineering, innovative design, 
+                superior craftsmanship and lasting performance. Discover 
+                how we transform architectural visions into remarkable realities.
               </p>
             </div>
             <div className="font-tech text-xs uppercase tracking-[0.2em] text-[#ebd5ab] shrink-0">
@@ -95,10 +104,10 @@ export function PortfolioShowcase({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveFilter(tab.value)}
-                  className={`min-h-[44px] px-4 sm:px-6 py-2.5 font-tech text-[11px] sm:text-xs uppercase tracking-[0.18em] transition-all duration-300 border cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dfc89f] ${
+                  className={`btn-sheen min-h-[44px] px-4 sm:px-6 py-2.5 font-tech text-[11px] sm:text-xs uppercase tracking-[0.18em] transition-all duration-300 active:scale-95 border cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dfc89f] ${
                     isActive
-                      ? "border-[#dfc89f] bg-[#dfc89f] text-[#0c0f17] font-semibold shadow-md"
-                      : "border-[#1f2a3e] bg-[#111622]/90 text-[#cbd5e1] hover:text-white hover:border-[#dfc89f]/60"
+                      ? "border-[#dfc89f] bg-[#dfc89f] text-[#0c0f17] font-semibold shadow-[0_6px_20px_rgba(223,200,159,0.28)]"
+                      : "border-[#1f2a3e] bg-[#111622]/90 text-[#cbd5e1] hover:text-white hover:border-[#dfc89f]/60 hover:-translate-y-0.5"
                   }`}
                 >
                   {tab.label}
@@ -110,12 +119,12 @@ export function PortfolioShowcase({
           {/* Exhibition Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {filteredProjects.map((project, index) => (
-              <Reveal
-                key={project.id}
-                delay={(index % 3) * 80}
-                className="h-full"
+              <div
+                key={`${activeFilter}-${project.id}`}
+                style={{ animationDelay: `${(index % 6) * 65}ms` }}
+                className="h-full animate-hero-fade"
               >
-                <article className="gallery-item group h-full bg-[#0e1422]/90 hover:bg-[#131b2e] border border-[#dfc89f]/25 hover:border-[#dfc89f] transition-all duration-500 flex flex-col shadow-xl backdrop-blur-md overflow-hidden relative">
+                <article className="gallery-item card-gold-sweep group h-full bg-[#0e1422]/90 hover:bg-[#131b2e] border border-[#dfc89f]/25 hover:border-[#dfc89f] flex flex-col shadow-xl backdrop-blur-md overflow-hidden relative">
                   <div className="w-full aspect-[16/10] overflow-hidden bg-[#131a27] relative border-b border-[#1f2a3e]">
                     <button
                       type="button"
@@ -128,10 +137,10 @@ export function PortfolioShowcase({
                         alt={project.projectName}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-700 brightness-95 group-hover:brightness-100"
+                        className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out brightness-95 group-hover:brightness-100"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0e1422] via-transparent to-black/40 pointer-events-none" />
-                      <span className="absolute top-3 right-3 bg-[#dfc89f] text-[#0c0f17] font-tech text-[10px] px-3 py-1 font-bold border border-[#ebd5ab] tracking-widest uppercase shadow-md">
+                      <span className="absolute top-3 right-3 bg-[#dfc89f] text-[#0c0f17] font-tech text-[10px] px-3 py-1 font-bold border border-[#ebd5ab] tracking-widest uppercase shadow-md transition-transform duration-300 group-hover:-translate-y-0.5">
                         {project.badgeLabel}
                       </span>
                       <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2 bg-black/65 backdrop-blur-md px-2.5 py-1 border border-white/10 text-[10px] font-tech text-[#ebd5ab] uppercase tracking-wider w-fit max-w-[calc(100%-1.5rem)]">
@@ -144,7 +153,7 @@ export function PortfolioShowcase({
                       type="button"
                       aria-label={`Zoom ${project.title}`}
                       onClick={() => setLightboxIndex(index)}
-                      className="absolute top-3 left-3 z-10 min-w-[38px] min-h-[38px] flex items-center justify-center bg-black/65 hover:bg-[#dfc89f] text-white hover:text-[#0c0f17] border border-white/15 backdrop-blur-md transition-all opacity-100 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100 cursor-pointer"
+                      className="absolute top-3 left-3 z-10 min-w-[38px] min-h-[38px] flex items-center justify-center bg-black/65 hover:bg-[#dfc89f] text-white hover:text-[#0c0f17] border border-white/15 backdrop-blur-md transition-all duration-300 opacity-100 lg:opacity-0 lg:scale-90 lg:group-hover:opacity-100 lg:group-hover:scale-100 lg:group-focus-within:opacity-100 cursor-pointer"
                       title="Fullscreen Inspection"
                     >
                       <Expand className="w-3.5 h-3.5" />
@@ -165,7 +174,7 @@ export function PortfolioShowcase({
                         type="button"
                         onClick={() => setSelectedProject(project)}
                         title="Inspect Project Blueprint Specs"
-                        className="shrink-0 min-h-[38px] flex items-center gap-1.5 px-3 py-1.5 border border-[#dfc89f]/35 hover:border-[#dfc89f] bg-[#111726]/90 hover:bg-[#dfc89f] text-[#ebd5ab] hover:text-[#0c0f17] font-tech text-[10px] tracking-widest uppercase transition-all duration-300 cursor-pointer"
+                        className="btn-sheen shrink-0 min-h-[38px] flex items-center gap-1.5 px-3 py-1.5 border border-[#dfc89f]/35 hover:border-[#dfc89f] bg-[#111726]/90 hover:bg-[#dfc89f] text-[#ebd5ab] hover:text-[#0c0f17] font-tech text-[10px] tracking-widest uppercase transition-all duration-300 cursor-pointer"
                       >
                         <SlidersHorizontal className="w-3.5 h-3.5" />
                         <span>SPECS</span>
@@ -179,14 +188,14 @@ export function PortfolioShowcase({
                     </div>
                   </div>
                 </article>
-              </Reveal>
+              </div>
             ))}
           </div>
 
           {/* Bottom Archive CTA */}
           <Reveal className="flex flex-col items-center gap-5 mt-14">
             {showAllInfo && (
-              <p className="font-tech text-xs uppercase tracking-[0.2em] text-[#ebd5ab] text-center max-w-2xl leading-relaxed">
+              <p className="animate-hero-fade font-tech text-xs uppercase tracking-[0.2em] text-[#ebd5ab] text-center max-w-2xl leading-relaxed">
                 All {PROJECTS.length} active flagship specifications are
                 displayed above. Explore field ceremonies &amp; handovers in our
                 gallery.
@@ -196,16 +205,16 @@ export function PortfolioShowcase({
               <button
                 type="button"
                 onClick={() => setShowAllInfo((prev) => !prev)}
-                className="w-full sm:w-auto min-h-[48px] group px-8 py-3.5 bg-[#111622]/90 hover:bg-[#dfc89f] text-[#f5e6c8] hover:text-[#0c0f17] font-tech text-xs uppercase tracking-[0.2em] border border-[#dfc89f]/40 hover:border-[#f5e6c8] shadow-[0_10px_30px_rgba(0,0,0,0.6)] hover:shadow-[0_15px_40px_rgba(223,200,159,0.3)] backdrop-blur-xl transition-all duration-300 flex items-center justify-center gap-3 font-semibold cursor-pointer"
+                className="btn-sheen w-full sm:w-auto min-h-[48px] group px-8 py-3.5 bg-[#111622]/90 hover:bg-[#dfc89f] text-[#f5e6c8] hover:text-[#0c0f17] font-tech text-xs uppercase tracking-[0.2em] border border-[#dfc89f]/40 hover:border-[#f5e6c8] shadow-[0_10px_30px_rgba(0,0,0,0.6)] hover:shadow-[0_15px_40px_rgba(223,200,159,0.3)] backdrop-blur-xl transition-all duration-300 flex items-center justify-center gap-3 font-semibold cursor-pointer"
               >
                 <span>Complete Portfolio Verified</span>
               </button>
               <Link
                 href="/gallery"
-                className="w-full sm:w-auto min-h-[48px] px-8 py-3.5 bg-transparent hover:bg-white/5 text-white border border-[#1f2a3e] hover:border-[#dfc89f] font-tech text-xs uppercase tracking-[0.2em] transition-all duration-300 flex items-center justify-center gap-2"
+                className="btn-sheen w-full sm:w-auto min-h-[48px] px-8 py-3.5 bg-transparent hover:bg-white/5 text-white border border-[#1f2a3e] hover:border-[#dfc89f] font-tech text-xs uppercase tracking-[0.2em] transition-all duration-300 flex items-center justify-center gap-2 group"
               >
                 <span>Field Gallery &amp; Reviews</span>
-                <ArrowRight className="w-4 h-4 text-[#dfc89f]" />
+                <ArrowRight className="w-4 h-4 text-[#dfc89f] group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
           </Reveal>

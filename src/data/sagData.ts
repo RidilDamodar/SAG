@@ -3,13 +3,18 @@ export interface Capability {
   title: string;
   description: string;
   tag: string;
+  image: string;
   icon:
-    | "window"
     | "grid"
+    | "spider"
     | "apartment"
+    | "window"
+    | "door"
+    | "shield"
+    | "automatic"
+    | "frameless"
     | "architecture"
-    | "sun"
-    | "handyman";
+    | "railing";
 }
 
 export interface Founder {
@@ -30,6 +35,7 @@ export interface FieldDispatch {
   hashtags: string;
   image: string;
   description: string;
+  reelUrl?: string;
 }
 
 export type ProjectCategory = "commercial" | "residential" | "landmark" | "custom";
@@ -70,6 +76,7 @@ export interface GalleryPhoto {
   image: string;
   colSpan: string;
   heightClass: string;
+  imagePosition?: string;
 }
 
 export interface Testimonial {
@@ -82,66 +89,112 @@ export interface Testimonial {
 export const SITE_META = {
   brand: "SAG",
   tagline: "Specialized Aluminium Glazing & Steel Engineering",
-  email: "inquiries@sag-engineering.com",
-  phoneDisplay: "+91 95620 06862",
-  phoneHref: "tel:+919562006862",
+  email: "info@sagengg.com",
+  phoneDisplay: "+91 9539003030",
+  phoneHref: "tel:+919539003030",
+  secondaryPhoneDisplay: "+91 9446913030",
+  secondaryPhoneHref: "tel:+919446913030",
+  websiteDisplay: "www.sagengg.com",
+  websiteUrl: "https://www.sagengg.com",
   whatsappDisplay: "+91 9562006862",
   whatsappBase: "https://wa.me/919562006862",
   instagramUrl: "https://www.instagram.com/sag_and_steel_engineering/",
   instagramHandle: "@sag_and_steel_engineering",
-  hqAddress: "Engineering HQ & Fabrication Plant",
-  hqDistrict: "Industrial Area Sector 4, Architectural District",
+  hqAddress: "14/605 ALOOPARAMBIL BUILDING, KIDANGOOR",
+  hqDistrict: "KOTTAYAM DIST, KERALA, INDIA. PIN -686572",
   locationLabel: "KIDANGHOOR, KOTTAYAM.",
 };
 
 export const CAPABILITIES: Capability[] = [
   {
     number: "01",
-    title: "Aluminium Glazing",
-    description:
-      "Thermally broken bespoke profiles precision-engineered for superior acoustic isolation, climate control, and micro-gap weatherproofing.",
-    tag: "Precision Envelope",
-    icon: "window",
-  },
-  {
-    number: "02",
     title: "Structural Glazing",
     description:
-      "Point-supported spider glass fixtures and flush silicone structural assemblies delivering uninterrupted panoramic transparency.",
-    tag: "Spider & Cable Systems",
+      "Advanced glass façade solutions engineered for strength, stability and seamless architectural aesthetics.",
+    tag: "Structural Facades",
+    image: "/images/expertise-structural-glazing.jpg",
     icon: "grid",
   },
   {
-    number: "03",
-    title: "Curtain Wall Systems",
+    number: "02",
+    title: "Spider Glazing",
     description:
-      "Unitized and stick facade systems engineered to withstand severe wind loads, thermal shifts, and structural seismic deflections.",
-    tag: "High-Rise Facades",
+      "Sophisticated point-fixed glass systems offering maximum transparency and contemporary architectural appeal.",
+    tag: "Point-Fixed Systems",
+    image: "/images/expertise-spider-glazing.jpg",
+    icon: "spider",
+  },
+  {
+    number: "03",
+    title: "Curtain Wall Glazing",
+    description:
+      "High-performance façade systems designed for modern commercial and residential developments.",
+    tag: "High-Rise Envelopes",
+    image: "/images/expertise-curtain-wall-glazing.jpg",
     icon: "apartment",
   },
   {
     number: "04",
-    title: "Steel Engineering",
+    title: "Premium Aluminium System Windows & Doors",
     description:
-      "Monumental steel diagrids, architectural space frames, and cantilevered trusses fabricated to rigorous EXC3 structural standards.",
-    tag: "Heavy Structural",
-    icon: "architecture",
+      "Precision-engineered systems combining elegant design, durability and superior performance.",
+    tag: "System Fenestration",
+    image: "/images/expertise-premium-aluminium-windows-doors.jpg",
+    icon: "window",
   },
   {
     number: "05",
-    title: "Architectural Facades",
+    title: "Aluminium Glazed Doors & Windows",
     description:
-      "Parametric aluminium louvers and double-skin ventilated envelopes engineered to optimize daylighting and thermal efficiency.",
-    tag: "Solar & Louver Tech",
-    icon: "sun",
+      "Custom-engineered solutions tailored to meet diverse architectural requirements.",
+    tag: "Custom Fenestration",
+    image: "/images/expertise-aluminium-glazed-doors-windows.jpg",
+    icon: "door",
   },
   {
     number: "06",
-    title: "Custom Works",
+    title: "UPVC Doors & Windows",
     description:
-      "Bespoke corporate entryways, expansive glass rotundas, and complex decorative metalcraft tailored to ambitious architectural designs.",
-    tag: "Monumental Craft",
-    icon: "handyman",
+      "Energy-efficient, durable and low-maintenance solutions for modern buildings.",
+    tag: "Thermal Efficiency",
+    image: "/images/expertise-upvc-doors-windows.jpg",
+    icon: "shield",
+  },
+  {
+    number: "07",
+    title: "Automatic & Specialised Door Systems",
+    description:
+      "Advanced automatic, sliding, folding, telescopic and synchronised door solutions.",
+    tag: "Automated Access",
+    image: "/images/expertise-automatic-door-systems.jpg",
+    icon: "automatic",
+  },
+  {
+    number: "08",
+    title: "Frameless Glazing & Shower Enclosures",
+    description:
+      "Minimalist glass solutions creating elegant and seamless spaces.",
+    tag: "Minimalist Glass",
+    image: "/images/expertise-frameless-glazing-shower.jpg",
+    icon: "frameless",
+  },
+  {
+    number: "09",
+    title: "ACP Cladding & Architectural Façades",
+    description:
+      "Contemporary exterior cladding solutions with refined finishes.",
+    tag: "Exterior Cladding",
+    image: "/images/expertise-acp-cladding-facades.jpg",
+    icon: "architecture",
+  },
+  {
+    number: "10",
+    title: "Glass, SS & MS Railings",
+    description:
+      "Custom-designed railing systems combining safety, strength and aesthetics.",
+    tag: "Safety & Balustrades",
+    image: "/images/expertise-glass-ss-ms-railings.jpg",
+    icon: "railing",
   },
 ];
 
@@ -150,7 +203,7 @@ export const FOUNDERS: Founder[] = [
     name: "STEFIN MOHAN JACOB",
     role: "FOUNDER",
     qualification: "B.Tech – Mechanical Engineer",
-    image: "/images/founder-stefin.png",
+    image: "/images/founder-stefin.jpg",
     icon: "architecture",
   },
   {
@@ -164,40 +217,48 @@ export const FOUNDERS: Founder[] = [
 
 export const FIELD_DISPATCHES: FieldDispatch[] = [
   {
-    id: "dispatch-1",
-    duration: "0:48",
-    views: "24.8K views",
-    likes: "1.4K",
-    comments: "86",
-    title: "Unitized Glazing Hoisting • Level 22 Panoramics",
-    hashtags: "#StructuralGlazing #CurtainWall #HighRiseEngineering",
-    image: "/images/reel-unitized-hoisting.png",
-    description:
-      "Precision tower-crane hoisting and structural anchor alignment of factory-glazed unitized modules at Level 22 under sub-millimeter laser verification.",
+    id: "reel-DftRjvIP_aV",
+    duration: "Original Reel",
+    views: "2,405 views",
+    likes: "",
+    comments: "5",
+    title: "The difference is in the details..",
+    hashtags:
+      "#glasspartitions #framelessglass #slimprofile #aluminiumsystemwindows #aluminiumslimpartition",
+    image: "/images/reel-DftRjvIP_aV.jpg",
+    description: "The difference is in the details..",
+    reelUrl:
+      "https://www.instagram.com/sag_and_steel_engineering/reel/DftRjvIP_aV/",
   },
   {
-    id: "dispatch-2",
-    duration: "0:35",
-    views: "18.2K views",
-    likes: "2.1K",
-    comments: "124",
-    title: "Sub-Millimeter Spider Bracket CNC Milling",
-    hashtags: "#FacadeEngineering #PrecisionMetallurgy #BespokeGlazing",
-    image: "/images/reel-cnc-milling.png",
+    id: "reel-DdtluelvlDD",
+    duration: "Original Reel",
+    views: "67.7K views",
+    likes: "",
+    comments: "25",
+    title: "Their words. Our motivation..",
+    hashtags:
+      "#systemaluminiumwindows #aluminiumsystemwindows #aluminiumwindows #premiumaluminium #engineeredwindows",
+    image: "/images/reel-DdtluelvlDD.jpg",
     description:
-      "5-axis CNC machining of AISI 316 marine-grade stainless steel spider brackets calibrated for point-supported double-glazed atrium envelopes.",
+      "Their words. Our motivation.. For this residence, we brought together premium System Aluminium profiles, precision fabrication and refined detailing to create doors and windows that complement the architecture.",
+    reelUrl:
+      "https://www.instagram.com/sag_and_steel_engineering/reel/DdtluelvlDD/",
   },
   {
-    id: "dispatch-3",
-    duration: "1:12",
-    views: "41.5K views",
-    likes: "3.9K",
-    comments: "210",
-    title: "Airport Plaza Final Handover & Structural Deflection Test",
-    hashtags: "#AviationArchitecture #CivilLandmark #SAGProjects",
-    image: "/images/reel-airport-handover.png",
+    id: "reel-Dc5OSQEPUHM",
+    duration: "Original Reel",
+    views: "548K views",
+    likes: "",
+    comments: "1",
+    title: "Slim vertical lines.. Expansive views..",
+    hashtags:
+      "#algeriawindows #algeriaslidingwindow #slimprofile #aluminiumwindows #aluminiumdoors",
+    image: "/images/reel-Dc5OSQEPUHM.jpg",
     description:
-      "Completion walkthrough and dynamic water/wind-load compliance verification for multi-story unitized glazing along the aviation corridor.",
+      "Slim vertical lines.. Expansive views..\n\nQuietly elegant.. Precisely crafted..\n\nSAG & STEEL ENGINEERING\nWhere Engineering Meets Art.",
+    reelUrl:
+      "https://www.instagram.com/sag_and_steel_engineering/reel/Dc5OSQEPUHM/",
   },
 ];
 
@@ -427,36 +488,47 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     heightClass: "min-h-[380px]",
   },
   {
-    id: "engineering-award",
-    title: "SAG Architectural Engineering Award",
-    subtitle: "Taiton Architectural Engineering Excellence Presentation",
-    image: "/images/gallery-engineering-award.png",
-    colSpan: "md:col-span-12",
-    heightClass: "h-80 md:h-[460px]",
-  },
-  {
-    id: "client-handover",
-    title: "SAG Client Handover",
-    subtitle: "Residential Blueprint & Fenestration Walkthrough",
-    image: "/images/gallery-client-handover.png",
-    colSpan: "md:col-span-4",
-    heightClass: "h-80",
-  },
-  {
     id: "consultation",
     title: "SAG Engineering Consultation",
     subtitle: "On-Site Technical Review & Glazing Specification Session",
     image: "/images/gallery-consultation.png",
-    colSpan: "md:col-span-4",
-    heightClass: "h-80",
+    colSpan: "md:col-span-5",
+    heightClass: "min-h-[380px]",
   },
   {
     id: "facility-commissioning",
     title: "SAG Commercial Facility Commissioning",
     subtitle: "Final Quality Sign-Off & Acoustic Envelope Inspection",
     image: "/images/gallery-facility-commissioning.png",
+    colSpan: "md:col-span-7",
+    heightClass: "min-h-[380px]",
+  },
+  {
+    id: "inauguration-ribbon",
+    title: "SAG Facility Inauguration",
+    subtitle: "Ribbon-Cutting Ceremony • Kidangoor Operations Launch",
+    image: "/images/gallery-inauguration-ribbon.jpg",
     colSpan: "md:col-span-4",
     heightClass: "h-80",
+    imagePosition: "object-[center_20%]",
+  },
+  {
+    id: "inauguration-lamp",
+    title: "SAG Inaugural Lamp Lighting",
+    subtitle: "Traditional Opening Ceremony • Leadership & Guests",
+    image: "/images/gallery-inauguration-lamp.jpg",
+    colSpan: "md:col-span-4",
+    heightClass: "h-80",
+    imagePosition: "object-[center_20%]",
+  },
+  {
+    id: "fabrication-facility",
+    title: "SAG CNC Fabrication & Engineering Floor",
+    subtitle: "Precision Aluminium Machining & Profile Assembly",
+    image: "/images/gallery-fabrication-facility.jpg",
+    colSpan: "md:col-span-4",
+    heightClass: "h-80",
+    imagePosition: "object-center",
   },
 ];
 

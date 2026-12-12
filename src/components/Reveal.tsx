@@ -6,8 +6,17 @@ interface RevealProps {
   children: React.ReactNode;
   className?: string;
   delay?: number;
-  direction?: "up" | "none";
+  direction?: "up" | "down" | "left" | "right" | "scale" | "none";
 }
+
+const HIDDEN_TRANSFORM: Record<NonNullable<RevealProps["direction"]>, string> = {
+  up: "translate-y-6",
+  down: "-translate-y-6",
+  left: "translate-x-7",
+  right: "-translate-x-7",
+  scale: "scale-[0.96] translate-y-3",
+  none: "",
+};
 
 export function Reveal({
   children,
@@ -56,14 +65,16 @@ export function Reveal({
     return () => observer.disconnect();
   }, []);
 
-  const hiddenTransform = direction === "up" ? "translate-y-5" : "";
+  const hiddenTransform = HIDDEN_TRANSFORM[direction];
 
   return (
     <div
       ref={ref}
       style={delay > 0 ? { transitionDelay: `${delay}ms` } : undefined}
-      className={`transition-[opacity,transform] duration-700 ease-out will-change-[opacity,transform] motion-reduce:transition-none motion-reduce:translate-y-0 motion-reduce:opacity-100 ${
-        visible ? "opacity-100 translate-y-0" : `opacity-0 ${hiddenTransform}`
+      className={`transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[opacity,transform] motion-reduce:transition-none motion-reduce:translate-y-0 motion-reduce:translate-x-0 motion-reduce:scale-100 motion-reduce:opacity-100 ${
+        visible
+          ? "opacity-100 translate-y-0 translate-x-0 scale-100"
+          : `opacity-0 ${hiddenTransform}`
       } ${className}`}
     >
       {children}

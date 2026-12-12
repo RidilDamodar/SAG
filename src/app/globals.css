@@ -107,11 +107,131 @@ body {
 @keyframes heroFadeUp {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes heroLineReveal {
+  from {
+    opacity: 0;
+    transform: translateY(105%);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(0.8%, -0.4%, 0);
+  }
+}
+
+@keyframes blueprintGridDrift {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 32px 32px;
+  }
+}
+
+@keyframes laserScanY {
+  0% {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.45;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(105vh);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+@keyframes drawRuleX {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes drawRuleY {
+  from {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes ambientOrbit {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.08);
+    opacity: 0.6;
+  }
+}
+
+@keyframes goldTextShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes scrollTrackPulse {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(120%);
+    opacity: 0;
   }
 }
 
@@ -137,6 +257,26 @@ body {
   }
 }
 
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lightboxImageIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 .animate-float-whatsapp {
   animation: floatWhatsApp 3.5s ease-in-out infinite;
 }
@@ -146,20 +286,121 @@ body {
 }
 
 .animate-hero-fade {
-  animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-line {
+  animation: heroLineReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-kenburns {
+  animation: heroKenBurns 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-blueprint-drift {
+  animation: blueprintGridDrift 18s linear infinite;
+}
+
+.animate-laser-scan {
+  animation: laserScanY 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-draw-x {
+  transform-origin: left center;
+  animation: drawRuleX 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-draw-y {
+  transform-origin: top center;
+  animation: drawRuleY 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-ambient-orbit {
+  animation: ambientOrbit 10s ease-in-out infinite;
+}
+
+.animate-gold-shimmer {
+  background-size: 200% auto;
+  animation: goldTextShimmer 6s ease-in-out infinite;
+}
+
+.animate-scroll-track {
+  animation: scrollTrackPulse 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .animate-panel-in {
-  animation: panelSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: panelSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-modal-in {
-  animation: modalFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: modalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-backdrop-in {
+  animation: backdropFadeIn 0.25s ease-out both;
+}
+
+.animate-lightbox-image {
+  animation: lightboxImageIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  animation: shimmerSweep 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-gold-sweep {
+  position: relative;
+}
+
+.card-gold-sweep::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #dfc89f, transparent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.card-gold-sweep:hover::before {
+  transform: scaleX(1);
+}
+
+.gallery-item {
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .gallery-item:hover {
   border-color: rgba(223, 200, 159, 0.55);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7), 0 0 25px rgba(223, 200, 159, 0.12);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7), 0 0 28px rgba(223, 200, 159, 0.14);
+  transform: translateY(-3px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -170,11 +411,30 @@ body {
   .animate-float-whatsapp,
   .animate-pulse-glow,
   .animate-hero-fade,
+  .animate-hero-line,
+  .animate-hero-kenburns,
+  .animate-blueprint-drift,
+  .animate-laser-scan,
+  .animate-draw-x,
+  .animate-draw-y,
+  .animate-ambient-orbit,
+  .animate-gold-shimmer,
+  .animate-scroll-track,
   .animate-panel-in,
   .animate-modal-in,
+  .animate-backdrop-in,
+  .animate-lightbox-image,
   .animate-pulse,
   .animate-ping,
   .animate-bounce {
     animation: none !important;
+  }
+
+  .btn-sheen:hover::after {
+    animation: none !important;
+  }
+
+  .gallery-item:hover {
+    transform: none !important;
   }
 }

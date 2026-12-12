@@ -40,7 +40,9 @@ export function LiveFieldDispatches() {
   ) => {
     e.stopPropagation();
     if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(SITE_META.instagramUrl).catch(() => {});
+      navigator.clipboard
+        .writeText(dispatch.reelUrl ?? SITE_META.instagramUrl)
+        .catch(() => {});
     }
     setCopiedId(dispatch.id);
     setTimeout(() => setCopiedId(null), 2000);
@@ -73,7 +75,7 @@ export function LiveFieldDispatches() {
               href={SITE_META.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[46px] w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 bg-slate-950/90 hover:bg-[#dfc89f] text-[#f5e6c8] hover:text-[#0c0f17] font-tech text-xs font-semibold uppercase tracking-[0.2em] border border-white/20 hover:border-[#f5e6c8] shadow-xl hover:shadow-[0_15px_40px_rgba(223,200,159,0.3)] transition-all duration-300 group/btn cursor-pointer"
+              className="btn-sheen min-h-[46px] w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 bg-slate-950/90 hover:bg-[#dfc89f] text-[#f5e6c8] hover:text-[#0c0f17] font-tech text-xs font-semibold uppercase tracking-[0.2em] border border-white/20 hover:border-[#f5e6c8] shadow-xl hover:shadow-[0_15px_40px_rgba(223,200,159,0.3)] transition-all duration-300 group/btn cursor-pointer"
             >
               <Instagram className="w-4 h-4 text-[#dfc89f] group-hover/btn:text-[#0c0f17] transition-colors" />
               <span>Follow on Instagram</span>
@@ -84,8 +86,8 @@ export function LiveFieldDispatches() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {FIELD_DISPATCHES.map((item, index) => (
-            <Reveal key={item.id} delay={index * 90}>
-              <article className="group relative bg-[#111622]/90 border border-white/10 hover:border-[#dfc89f]/50 transition-all duration-500 rounded-xl overflow-hidden shadow-2xl flex flex-col">
+            <Reveal key={item.id} delay={index * 100} direction="scale">
+              <article className="card-gold-sweep group relative bg-[#111622]/90 border border-white/10 hover:border-[#dfc89f]/50 transition-all duration-500 hover:-translate-y-1.5 rounded-xl overflow-hidden shadow-2xl flex flex-col">
                 <div className="relative w-full aspect-[4/5] overflow-hidden bg-slate-900">
                   <button
                     type="button"
@@ -98,7 +100,7 @@ export function LiveFieldDispatches() {
                       alt={item.title}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-700"
+                      className="object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0c0f17] via-[#0c0f17]/40 to-black/25" />
 
@@ -114,18 +116,23 @@ export function LiveFieldDispatches() {
                     </div>
 
                     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                      <div className="w-15 h-15 sm:w-16 sm:h-16 rounded-full bg-black/55 backdrop-blur-md border border-white/25 flex items-center justify-center text-white group-hover:scale-110 group-hover:bg-[#dfc89f] group-hover:text-[#0c0f17] transition-all duration-300 shadow-xl">
-                        <Play className="w-7 h-7 fill-current ml-0.5" />
+                      <div className="relative flex items-center justify-center">
+                        <span className="absolute inset-0 rounded-full border border-[#dfc89f]/40 scale-100 opacity-0 group-hover:scale-150 group-hover:opacity-100 transition-all duration-700" />
+                        <div className="w-15 h-15 sm:w-16 sm:h-16 rounded-full bg-black/55 backdrop-blur-md border border-white/25 flex items-center justify-center text-white group-hover:scale-110 group-hover:bg-[#dfc89f] group-hover:text-[#0c0f17] transition-all duration-300 shadow-xl">
+                          <Play className="w-7 h-7 fill-current ml-0.5" />
+                        </div>
                       </div>
                     </div>
                   </button>
 
                   <div className="absolute bottom-0 inset-x-0 p-5 z-20 flex flex-col justify-end pointer-events-none">
                     <div className="flex items-center gap-4 text-slate-200 text-xs mb-2.5 font-tech pointer-events-auto">
-                      <span className="flex items-center gap-1.5">
-                        <Heart className="w-3.5 h-3.5 text-[#dfc89f]" />
-                        {item.likes}
-                      </span>
+                      {item.likes && (
+                        <span className="flex items-center gap-1.5">
+                          <Heart className="w-3.5 h-3.5 text-[#dfc89f]" />
+                          {item.likes}
+                        </span>
+                      )}
                       <span className="flex items-center gap-1.5">
                         <MessageSquare className="w-3.5 h-3.5 text-[#dfc89f]" />
                         {item.comments}
@@ -168,7 +175,7 @@ export function LiveFieldDispatches() {
           role="dialog"
           aria-modal="true"
           aria-label={activeReel.title}
-          className="fixed inset-0 z-50 bg-[#0c0f17]/95 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-[#0c0f17]/95 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6 animate-backdrop-in"
           onClick={() => setActiveReel(null)}
         >
           <div
@@ -191,21 +198,21 @@ export function LiveFieldDispatches() {
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="relative h-64 sm:h-88 bg-black overflow-hidden">
+            <div className="relative h-72 sm:h-96 bg-black overflow-hidden">
               <Image
                 src={activeReel.image}
                 alt={activeReel.title}
                 fill
                 sizes="(max-width: 768px) 100vw, 672px"
-                className="object-cover"
+                className="object-contain"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#111622] via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#111622] via-transparent to-transparent pointer-events-none" />
             </div>
             <div className="p-5 sm:p-6 space-y-4">
               <h4 className="font-architectural text-2xl text-white uppercase leading-snug">
                 {activeReel.title}
               </h4>
-              <p className="font-sans-body text-sm text-slate-300 leading-relaxed">
+              <p className="font-sans-body text-sm text-slate-300 leading-relaxed whitespace-pre-line">
                 {activeReel.description}
               </p>
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-[#1f2a3e]">
@@ -213,7 +220,7 @@ export function LiveFieldDispatches() {
                   {activeReel.hashtags}
                 </span>
                 <a
-                  href={SITE_META.instagramUrl}
+                  href={activeReel.reelUrl ?? SITE_META.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#dfc89f] hover:bg-[#ebd5ab] text-[#0c0f17] font-tech text-xs uppercase tracking-widest font-semibold transition-colors shrink-0"

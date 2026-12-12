@@ -175,7 +175,7 @@ function SpecDrawerContent({
       className="fixed inset-0 z-50 overflow-hidden"
     >
       <div
-        className="absolute inset-0 bg-black/80 backdrop-blur-md transition-opacity"
+        className="absolute inset-0 bg-black/80 backdrop-blur-md transition-opacity animate-backdrop-in"
         onClick={onClose}
       />
 
@@ -252,10 +252,11 @@ function SpecDrawerContent({
               </div>
 
               <div className="divide-y divide-[#1f2a3e]/50 font-tech text-xs">
-                {specRows.map((row) => (
+                {specRows.map((row, idx) => (
                   <div
                     key={row.label}
-                    className="grid grid-cols-1 sm:grid-cols-12 py-2.5 gap-1 sm:gap-4 items-baseline"
+                    style={{ animationDelay: `${idx * 40}ms` }}
+                    className="animate-hero-fade grid grid-cols-1 sm:grid-cols-12 py-2.5 gap-1 sm:gap-4 items-baseline"
                   >
                     <div className="sm:col-span-5 text-[#dfc89f] uppercase text-[11px] tracking-wider font-medium flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#dfc89f]/80 shrink-0" />
@@ -311,7 +312,7 @@ function SpecDrawerContent({
             <button
               type="button"
               onClick={handleDownloadSpecSheet}
-              className="w-full sm:w-1/2 min-h-[48px] px-5 py-3.5 bg-[#141d2e] hover:bg-[#1a253a] text-white hover:text-[#f5e6c8] border border-[#1f2a3e] hover:border-[#dfc89f] font-tech text-xs uppercase tracking-[0.18em] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
+              className="btn-sheen w-full sm:w-1/2 min-h-[48px] px-5 py-3.5 bg-[#141d2e] hover:bg-[#1a253a] text-white hover:text-[#f5e6c8] border border-[#1f2a3e] hover:border-[#dfc89f] font-tech text-xs uppercase tracking-[0.18em] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
             >
               {downloadState === "preparing" && (
                 <>
@@ -337,7 +338,7 @@ function SpecDrawerContent({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-1/2 min-h-[48px] px-5 py-3.5 bg-[#dfc89f] hover:bg-[#ebd5ab] text-[#0c0f17] font-tech text-xs uppercase tracking-[0.18em] font-semibold transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(223,200,159,0.3)] hover:scale-[1.01]"
+              className="btn-sheen w-full sm:w-1/2 min-h-[48px] px-5 py-3.5 bg-[#dfc89f] hover:bg-[#ebd5ab] text-[#0c0f17] font-tech text-xs uppercase tracking-[0.18em] font-semibold transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(223,200,159,0.3)] hover:scale-[1.01]"
             >
               <MessageCircle className="w-4 h-4" />
               <span>CONSULT ON WHATSAPP</span>

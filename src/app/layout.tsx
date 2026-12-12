@@ -3,6 +3,7 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { ScrollProgress } from "@/components/ScrollProgress";
 
 export const metadata: Metadata = {
   title: "SAG | Specialized Aluminium Glazing & Steel Engineering",
@@ -38,6 +39,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <Navbar />
+        <ScrollProgress />
         <main id="main-content" className="w-full pt-14 bg-[#0c0f17]">
           {children}
         </main>

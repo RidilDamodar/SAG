@@ -4,7 +4,6 @@ import React, { useRef, useState } from "react";
 import {
   ArrowRight,
   Building2,
-  CalendarDays,
   CheckCircle2,
   ChevronDown,
   Factory,
@@ -131,10 +130,10 @@ export function ContactConsultation() {
       >
         {/* Blueprint Dot Grid */}
         <div
-          className="absolute inset-0 pointer-events-none opacity-[0.04]"
+          className="absolute inset-0 pointer-events-none opacity-[0.045] animate-blueprint-drift"
           style={{
             backgroundImage: "radial-gradient(#0b1326 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
+            backgroundSize: "32px 32px",
           }}
         />
         <div className="absolute top-0 inset-x-0 h-20 sm:h-24 pointer-events-none z-10 bg-gradient-to-b from-[#0c0f17] via-[#0c0f17]/35 to-transparent" />
@@ -144,28 +143,27 @@ export function ContactConsultation() {
           {/* Header */}
           <Reveal className="max-w-4xl mx-auto text-center flex flex-col items-center">
             <div className="inline-flex items-center gap-3 mb-3">
-              <span className="h-[1px] w-8 bg-[#8c7247]" />
+              <span className="h-[1px] w-8 bg-[#8c7247] animate-draw-x" />
               <span className="font-tech text-[11px] text-[#8c7247] tracking-[0.22em] sm:tracking-[0.25em] uppercase font-semibold">
                 Engineering Inquiries &amp; Consultations
               </span>
-              <span className="h-[1px] w-8 bg-[#8c7247]" />
+              <span className="h-[1px] w-8 bg-[#8c7247] animate-draw-x" />
             </div>
             <h1 className="font-architectural text-3xl sm:text-5xl lg:text-6xl uppercase tracking-wide text-[#0f172a] font-semibold leading-[1.15]">
               Get In Touch With SAG
             </h1>
             <p className="mt-4 font-sans-body text-sm sm:text-base text-[#334155] max-w-2xl mx-auto leading-relaxed font-normal">
-              Connect directly with our structural engineering team for project
-              feasibility, technical blueprints, and bespoke envelope
-              specifications.
+              Connect with our team for project consultations, design solutions, 
+              technical specifications, and customised aluminium window, door and façade systems.
             </p>
           </Reveal>
 
           {/* Two-Column Consultation & Facility Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 mt-12 lg:mt-14 items-stretch">
             {/* Left Column: Submit Enquiry */}
-            <Reveal className="flex">
-              <div className="w-full bg-white/95 backdrop-blur-xl rounded-2xl p-6 sm:p-8 lg:p-10 shadow-[0_20px_45px_-10px_rgba(15,23,42,0.08)] border border-[#e2e8f0] hover:border-[#c8a86b]/50 flex flex-col justify-between relative transition-all duration-300 overflow-hidden">
-                <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#0f172a] via-[#c8a86b] to-[#0f172a]" />
+            <Reveal direction="right" className="flex">
+              <div className="w-full bg-white/95 backdrop-blur-xl rounded-2xl p-6 sm:p-8 lg:p-10 shadow-[0_20px_45px_-10px_rgba(15,23,42,0.08)] hover:shadow-[0_24px_55px_-12px_rgba(15,23,42,0.14)] border border-[#e2e8f0] hover:border-[#c8a86b]/50 flex flex-col justify-between relative transition-all duration-300 overflow-hidden">
+                <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#0f172a] via-[#c8a86b] to-[#0f172a] animate-gold-shimmer" />
 
                 <div>
                   <div className="flex items-center justify-between gap-4 mb-4">
@@ -190,7 +188,7 @@ export function ContactConsultation() {
                   </p>
 
                   {receipt ? (
-                    <div className="mt-8 p-6 rounded-xl bg-[#f8fafc] border border-[#16a34a]/40 space-y-4">
+                    <div className="mt-8 p-6 rounded-xl bg-[#f8fafc] border border-[#16a34a]/40 space-y-4 animate-modal-in">
                       <div className="flex items-center gap-3 text-[#16a34a]">
                         <CheckCircle2 className="w-6 h-6 shrink-0" />
                         <div>
@@ -413,7 +411,7 @@ export function ContactConsultation() {
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="mt-2 w-full min-h-[52px] py-3.5 px-6 rounded-lg bg-[#0f172a] hover:bg-[#1e293b] disabled:opacity-60 text-white font-headline font-semibold text-sm sm:text-base flex items-center justify-center gap-3 shadow-[0_10px_25px_rgba(15,23,42,0.25)] hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer group/btn"
+                        className="btn-sheen mt-2 w-full min-h-[52px] py-3.5 px-6 rounded-lg bg-[#0f172a] hover:bg-[#1e293b] disabled:opacity-60 text-white font-headline font-semibold text-sm sm:text-base flex items-center justify-center gap-3 shadow-[0_10px_25px_rgba(15,23,42,0.25)] hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer group/btn"
                       >
                         {submitting ? (
                           <>
@@ -445,8 +443,8 @@ export function ContactConsultation() {
             </Reveal>
 
             {/* Right Column: Facility Location */}
-            <Reveal delay={100} className="flex">
-              <div className="w-full bg-white/95 backdrop-blur-xl rounded-2xl p-6 sm:p-8 lg:p-10 shadow-[0_20px_45px_-10px_rgba(15,23,42,0.08)] border border-[#e2e8f0] hover:border-[#c8a86b]/50 flex flex-col justify-between relative transition-all duration-300 overflow-hidden">
+            <Reveal direction="left" delay={120} className="flex">
+              <div className="w-full bg-white/95 backdrop-blur-xl rounded-2xl p-6 sm:p-8 lg:p-10 shadow-[0_20px_45px_-10px_rgba(15,23,42,0.08)] hover:shadow-[0_24px_55px_-12px_rgba(15,23,42,0.14)] border border-[#e2e8f0] hover:border-[#c8a86b]/50 flex flex-col justify-between relative transition-all duration-300 overflow-hidden">
                 <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#0f172a] via-[#2563eb] to-[#0f172a]" />
 
                 <div className="flex flex-col flex-1 justify-between">
@@ -460,61 +458,91 @@ export function ContactConsultation() {
                       FACILITY LOCATION
                     </h2>
                     <p className="mt-3 font-body text-sm sm:text-[15px] leading-relaxed text-[#475569]">
-                      Our specialized fabrication plant, design studios, and
-                      testing facilities are situated within the central
-                      engineering hub.
+                      Visit our Experience Centre for architectural consultations
+                      and system previews, supported by our dedicated
+                      manufacturing facility in Kidangoor, Kottayam.
                     </p>
 
-                    <div className="mt-6 flex flex-col gap-4">
-                      <div className="p-5 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] hover:bg-[#f1f5f9] transition-colors duration-200">
-                        <div className="flex items-start gap-4">
-                          <div className="w-10 h-10 rounded-lg bg-[#0f172a] text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
-                            <Factory className="w-5 h-5 text-[#dfc89f]" />
-                          </div>
-                          <div className="flex flex-col min-w-0">
-                            <span className="font-label text-[10px] uppercase tracking-[0.16em] text-[#2563eb] font-semibold">
-                              PLANT &amp; FACILITY ADDRESS
-                            </span>
-                            <h3 className="font-headline text-base font-semibold text-[#0f172a] mt-0.5">
-                              Sector 4, Architectural Engineering District
-                            </h3>
-                            <p className="font-body text-xs text-[#475569] mt-1 leading-normal">
-                              State-of-the-Art CNC Fabrication &amp; Glazing
-                              Center
-                            </p>
-                            <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-label text-[#475569]">
-                              <span className="flex items-center gap-1">
-                                <CheckCircle2 className="w-3.5 h-3.5 text-[#16a34a] shrink-0" />
-                                Heavy Load Access
-                              </span>
-                              <span className="hidden sm:inline">•</span>
-                              <span>ISO 9001 Certified Facility</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="p-5 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] hover:bg-[#f1f5f9] transition-colors duration-200">
+                    <div className="mt-6 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] hover:border-[#8c7247]/40 transition-all duration-300 overflow-hidden divide-y divide-[#e2e8f0]">
+                      {/* Experience Centre */}
+                      <div className="p-5 sm:p-6 hover:bg-[#f1f5f9]/70 transition-colors duration-300">
                         <div className="flex items-start gap-4">
                           <div className="w-10 h-10 rounded-lg bg-[#0f172a] text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
                             <Building2 className="w-5 h-5 text-[#93ccff]" />
                           </div>
                           <div className="flex flex-col min-w-0">
                             <span className="font-label text-[10px] uppercase tracking-[0.16em] text-[#2563eb] font-semibold">
-                              EXPERIENCE CENTRE &amp; DESIGN STUDIO
+                              EXPERIENCE CENTRE
                             </span>
-                            <h3 className="font-headline text-base font-semibold text-[#0f172a] mt-0.5">
-                              SAG Atelier &amp; Architectural Experience Centre
+                            <h3 className="font-headline text-base font-semibold text-[#0f172a] mt-0.5 leading-snug">
+                              Specialized Aluminium Glazing &amp; Steel Engineering (SAG)
                             </h3>
-                            <p className="font-body text-xs text-[#475569] mt-1 leading-normal">
-                              Galleria Commercial Concourse, Floor 02 —
-                              High-Tech Glazing &amp; Envelope Mockup Gallery
+                            <p className="font-body text-xs sm:text-[13px] text-[#475569] mt-1.5 leading-relaxed">
+                              13/517K, 1st Floor, NSS Building,
+                              <br />
+                              Kidangoor, Kottayam, Kerala – 686572, India.
                             </p>
-                            <div className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#e2e8f0] text-[#0f172a] font-label text-[10px] font-semibold tracking-wider w-fit">
-                              <CalendarDays className="w-3.5 h-3.5 shrink-0" />
-                              <span>
-                                VISITS BY APPOINTMENT &amp; ARCHITECT SESSIONS
+                            <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs font-label text-[#0f172a]">
+                              <span className="inline-flex items-center gap-1.5 text-[#475569] font-semibold uppercase tracking-wider text-[10px]">
+                                <Phone className="w-3.5 h-3.5 text-[#8c7247] shrink-0" />
+                                Contact:
                               </span>
+                              <a
+                                href="tel:+919539003030"
+                                className="font-semibold hover:text-[#2563eb] transition-colors"
+                              >
+                                +91 95390 03030
+                              </a>
+                              <span className="text-[#94a3b8]">|</span>
+                              <a
+                                href="tel:+919745823030"
+                                className="font-semibold hover:text-[#2563eb] transition-colors"
+                              >
+                                +91 97458 23030
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Manufacturing Facility */}
+                      <div className="p-5 sm:p-6 hover:bg-[#f1f5f9]/70 transition-colors duration-300">
+                        <div className="flex items-start gap-4">
+                          <div className="w-10 h-10 rounded-lg bg-[#0f172a] text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+                            <Factory className="w-5 h-5 text-[#dfc89f]" />
+                          </div>
+                          <div className="flex flex-col min-w-0">
+                            <span className="font-label text-[10px] uppercase tracking-[0.16em] text-[#2563eb] font-semibold">
+                              MANUFACTURING FACILITY
+                            </span>
+                            <h3 className="font-headline text-base font-semibold text-[#0f172a] mt-0.5 leading-snug">
+                              Specialized Aluminium Glazing &amp; Steel Engineering
+                            </h3>
+                            <p className="font-body text-xs sm:text-[13px] text-[#475569] mt-1.5 leading-relaxed">
+                              Building No. 82S &amp; 82T,
+                              <br />
+                              Manthadikavala, Kidangoor South P.O.,
+                              <br />
+                              Kottayam, Kerala – 686583, India.
+                            </p>
+                            <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs font-label text-[#0f172a]">
+                              <span className="inline-flex items-center gap-1.5 text-[#475569] font-semibold uppercase tracking-wider text-[10px]">
+                                <Phone className="w-3.5 h-3.5 text-[#8c7247] shrink-0" />
+                                Contact:
+                              </span>
+                              <a
+                                href="tel:+919539003030"
+                                className="font-semibold hover:text-[#2563eb] transition-colors"
+                              >
+                                +91 95390 03030
+                              </a>
+                              <span className="text-[#94a3b8]">|</span>
+                              <a
+                                href="tel:+919745823030"
+                                className="font-semibold hover:text-[#2563eb] transition-colors"
+                              >
+                                +91 97458 23030
+                              </a>
                             </div>
                           </div>
                         </div>
