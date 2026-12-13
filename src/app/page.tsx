@@ -85,9 +85,9 @@ export default function HomePage() {
                 Where Engineering Meets Art.
               </h2>
               <p className="font-sans-body text-base text-[#334155] leading-relaxed font-normal">
-                At SAG (Specialized Aluminium Glazing & Steel Engineering ), we take pride in being a leading 
+                At SAG (Specialized Aluminium Glazing & Steel Engineering ), we take pride in being a leading
                 aluminium fabrication and glazing company, driven by innovation, precision and excellence.
-                 Since our inception, we have continuously evolved to meet the changing demands of
+                Since our inception, we have continuously evolved to meet the changing demands of
                 the industry through advanced engineering, scientific design and modern glazing technologies.
               </p>
               <p className="font-sans-body text-sm text-[#475569] leading-relaxed font-normal">
@@ -100,7 +100,7 @@ export default function HomePage() {
                 <div className="bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 p-5 relative overflow-hidden group hover:border-[#8c7247] transition-all duration-300">
                   <div className="absolute top-0 right-0 w-12 h-12 bg-amber-500/5 group-hover:bg-amber-500/15 transition-colors duration-300" />
                   <AnimatedCounter
-                    target={35}
+                    target={16}
                     suffix="+"
                     className="font-architectural text-3xl sm:text-4xl font-semibold text-[#0f172a] block"
                   />
@@ -376,12 +376,12 @@ export default function HomePage() {
                   Two Engineering Minds. One Vision. A Legacy of Excellence.
                 </h3>
                 <p className="font-sans-body text-base md:text-[18px] text-[#334155] leading-relaxed mb-4 font-normal">
-                  Our journey began in 2010 in Qatar, where two engineering professionals 
-                  united through a shared passion for innovation, precision and quality craftsmanship.With B.Tech degrees in Mechanical Engineering 
+                  Our journey began in 2010 in Qatar, where two engineering professionals
+                  united through a shared passion for innovation, precision and quality craftsmanship.With B.Tech degrees in Mechanical Engineering
                   and valuable industry experience, we established SAG in 2014, turning our shared vision into an entrepreneurial journey.
                 </p>
                 <p className="font-sans-body text-base md:text-[18px] text-[#334155] leading-relaxed mb-8 font-normal">
-                  We believe aluminium represents strength, precision and limitless possibilities, while wood reflects the timeless beauty of nature. Our philosophy is to 
+                  We believe aluminium represents strength, precision and limitless possibilities, while wood reflects the timeless beauty of nature. Our philosophy is to
                   bring engineering precision and natural aesthetics together, creating architectural solutions that are functional, elegant and enduring.
                   At SAG, we transform architectural aspirations into reality through intelligent engineering, innovative design and exceptional craftsmanship.
                   We don’t just build aluminium systems. We engineer possibilities and shape architectural experiences.
