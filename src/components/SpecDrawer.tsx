@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import {
-  BadgeCheck,
   CheckCircle2,
   Compass,
   Download,
@@ -50,16 +49,8 @@ function SpecDrawerContent({
     "idle" | "preparing" | "ready"
   >("idle");
 
-  const glassDisplay = project.glassSpec.includes("Saint Gobain")
-    ? project.glassSpec
-    : `${project.glassSpec} (Saint Gobain Spec)`;
-
-  const totalElevation = project.elevation.includes("•")
-    ? project.elevation.split("•")[1].trim()
-    : project.elevation;
-
   const whatsappUrl = `${SITE_META.whatsappBase}?text=${encodeURIComponent(
-    `Hello SAG Engineering Team, I would like to consult on the technical specifications and structural blueprint for "${project.projectName}" (${project.client} - ${project.location}). Scope: ${project.scope}.`
+    `Hello SAG Engineering Team, I would like to consult on "${project.projectName}" (${project.client} - ${project.location}). Scope: ${project.scope}.`
   )}`;
 
   const handleDownloadSpecSheet = () => {
@@ -68,30 +59,11 @@ function SpecDrawerContent({
       const specText = [
         "SAG — SPECIALIZED ALUMINIUM GLAZING & STEEL ENGINEERING",
         "ARCHITECTURAL PROJECT SPECIFICATION SHEET",
-        `REFERENCE: ${project.specCode}`,
         "================================================================",
-        `PROJECT TITLE:           ${project.title}`,
-        `CLIENT:                  ${project.client}`,
-        `LOCATION:                ${project.location}`,
-        `ELEVATION:               ${project.elevation}`,
-        `ENVELOPE AREA:           ${project.area}`,
-        `SCOPE OF WORK:           ${project.scope}`,
-        `ALUMINIUM SPECIFICATION: ${project.alloy}`,
-        `DUCT DOORS:              ${project.ductDoors}`,
-        `ACP CLADDING:            ${project.acp}`,
-        `GLASS SPECIFICATION:     ${glassDisplay}`,
-        `METALLURGY & ANCHORS:    ${project.metallurgy}`,
-        `STRUCTURAL FEA:          ${project.feAnalysis}`,
-        "----------------------------------------------------------------",
-        "CERTIFIED PERFORMANCE METRICS",
-        `  DESIGN WIND LOAD:      ${project.wind}`,
-        `  THERMAL TRANSMITTANCE: ${project.thermal}`,
-        `  ACOUSTIC STC RATING:   ${project.stc}`,
-        `  MAX DEFLECTION:        ${project.deflection}`,
-        `  FACADE SYSTEM:         ${project.facadeType}`,
-        "----------------------------------------------------------------",
-        "STRUCTURAL SUMMARY",
-        project.narrative,
+        `CLIENT:        ${project.client}`,
+        `PROJECT:       ${project.projectName}`,
+        `LOCATION:      ${project.location}`,
+        `SCOPE OF WORK: ${project.scope}`,
         "================================================================",
         `Contact: ${SITE_META.email} | ${SITE_META.phoneDisplay}`,
       ].join("\n");
@@ -114,7 +86,7 @@ function SpecDrawerContent({
   const specRows = [
     { label: "CLIENT", value: project.client, tone: "text-white font-semibold" },
     {
-      label: "PROJECT NAME",
+      label: "PROJECT",
       value: project.projectName,
       tone: "text-white font-medium",
     },
@@ -123,47 +95,6 @@ function SpecDrawerContent({
       label: "SCOPE OF WORK",
       value: project.scope,
       tone: "text-white font-medium",
-    },
-    {
-      label: "ALUMINIUM SPECIFICATION",
-      value: project.alloy,
-      tone: "text-white font-normal leading-snug",
-    },
-    {
-      label: "DUCT DOORS",
-      value: project.ductDoors,
-      tone: "text-[#f5e6c8] font-medium",
-    },
-    { label: "ACP CLADDING", value: project.acp, tone: "text-white font-normal" },
-    {
-      label: "GLASS SPECIFICATION",
-      value: glassDisplay,
-      tone: "text-[#dfc89f] font-semibold",
-    },
-  ];
-
-  const metrics = [
-    { label: "DESIGN WIND LOAD", value: project.wind, accent: "text-white" },
-    {
-      label: "THERMAL TRANSMITTANCE",
-      value: project.thermal,
-      accent: "text-[#ebd5ab]",
-    },
-    { label: "ACOUSTIC STC RATING", value: project.stc, accent: "text-white" },
-    {
-      label: "MAX DEFLECTION",
-      value: project.deflection,
-      accent: "text-white",
-    },
-    {
-      label: "FACADE SYSTEM",
-      value: project.facadeType,
-      accent: "text-[#f5e6c8]",
-    },
-    {
-      label: "PROJECT ELEVATION",
-      value: totalElevation,
-      accent: "text-white",
     },
   ];
 
@@ -188,10 +119,6 @@ function SpecDrawerContent({
                 <span className="w-2 h-2 rounded-full bg-[#dfc89f] animate-pulse shrink-0" />
                 <span className="font-tech text-[10px] tracking-[0.22em] uppercase text-[#dfc89f] font-semibold">
                   {project.badgeLabel}
-                </span>
-                <span className="text-[#94a3b8] font-tech text-[10px]">•</span>
-                <span className="font-tech text-[10px] tracking-widest uppercase text-[#94a3b8]">
-                  {project.specCode}
                 </span>
               </div>
               <h3
@@ -226,15 +153,6 @@ function SpecDrawerContent({
                 className="object-cover transition-all duration-700 group-hover:scale-105 brightness-95 group-hover:brightness-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#090d16] via-transparent to-black/30 pointer-events-none" />
-              <div className="absolute bottom-3 left-3 bg-[#0c0f17]/85 backdrop-blur-md border border-[#dfc89f]/30 px-3 py-1 font-tech text-[10px] sm:text-[11px] text-[#f5e6c8] uppercase tracking-wider flex items-center gap-2 max-w-[calc(100%-1.5rem)]">
-                <BadgeCheck className="w-3.5 h-3.5 text-[#dfc89f] shrink-0" />
-                <span className="truncate">
-                  {project.elevation.toUpperCase()}
-                </span>
-              </div>
-              <div className="absolute top-3 right-3 bg-black/75 backdrop-blur-md px-3 py-1 border border-white/10 font-tech text-[10px] text-[#ebd5ab] uppercase tracking-widest">
-                {project.area.toUpperCase()}
-              </div>
             </div>
 
             {/* Specification Blueprint Table */}
@@ -267,40 +185,6 @@ function SpecDrawerContent({
                     >
                       {row.value}
                     </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Executive Technical Narrative */}
-            <div>
-              <span className="font-tech text-[10px] uppercase tracking-[0.25em] text-[#dfc89f] font-semibold block mb-2">
-                STRUCTURAL SUMMARY &amp; SCOPE
-              </span>
-              <p className="font-sans-body text-sm text-[#cbd5e1] leading-relaxed font-light">
-                {project.narrative}
-              </p>
-            </div>
-
-            {/* Certified Performance Metrics */}
-            <div>
-              <span className="font-tech text-[10px] uppercase tracking-[0.25em] text-[#dfc89f] font-semibold block mb-3">
-                CERTIFIED PERFORMANCE METRICS
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-                {metrics.map((m) => (
-                  <div
-                    key={m.label}
-                    className="bg-[#111726]/80 border border-[#1f2a3e]/80 p-3.5 flex flex-col gap-1 transition-all duration-300 hover:border-[#dfc89f]/50 hover:bg-[#141d30]"
-                  >
-                    <span className="font-tech text-[10px] text-[#94a3b8] uppercase tracking-wider">
-                      {m.label}
-                    </span>
-                    <span
-                      className={`font-tech text-xs font-medium tracking-wide ${m.accent}`}
-                    >
-                      {m.value}
-                    </span>
                   </div>
                 ))}
               </div>

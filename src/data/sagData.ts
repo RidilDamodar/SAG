@@ -5,16 +5,16 @@ export interface Capability {
   tag: string;
   image: string;
   icon:
-    | "grid"
-    | "spider"
-    | "apartment"
-    | "window"
-    | "door"
-    | "shield"
-    | "automatic"
-    | "frameless"
-    | "architecture"
-    | "railing";
+  | "grid"
+  | "spider"
+  | "apartment"
+  | "window"
+  | "door"
+  | "shield"
+  | "automatic"
+  | "frameless"
+  | "architecture"
+  | "railing";
 }
 
 export interface Founder {
@@ -38,7 +38,7 @@ export interface FieldDispatch {
   reelUrl?: string;
 }
 
-export type ProjectCategory = "commercial" | "residential" | "landmark" | "custom";
+export type ProjectCategory = "ongoing" | "completed";
 
 export interface ProjectItem {
   id: string;
@@ -47,25 +47,9 @@ export interface ProjectItem {
   typology: string;
   badgeLabel: string;
   categories: ProjectCategory[];
-  elevationBadge: string;
-  elevation: string;
-  area: string;
   client: string;
   location: string;
   scope: string;
-  alloy: string;
-  ductDoors: string;
-  acp: string;
-  glassSpec: string;
-  specCode: string;
-  narrative: string;
-  wind: string;
-  thermal: string;
-  stc: string;
-  deflection: string;
-  facadeType: string;
-  metallurgy: string;
-  feAnalysis: string;
   image: string;
 }
 
@@ -264,119 +248,27 @@ export const FIELD_DISPATCHES: FieldDispatch[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: "airport-plaza",
-    title: "AIRPORT PLAZA",
-    projectName: "Airport Plaza",
-    typology: "Commercial Facade & Glazing",
-    badgeLabel: "COMMERCIAL",
-    categories: ["commercial"],
-    elevationBadge: "G+8 FLOORS • 36M ELEVATION",
-    elevation: "G+8 Floors • 36m",
-    area: "4,800 m²",
-    client: "Cochin Aviation Infra Ltd",
-    location: "Cochin Intl Airport Area • 4,800 m²",
-    scope: "Aluminium Glazed windows & Structural Glazing",
-    alloy: "Hindalco 27mm Algerian Series & 34mm Architectural Billet",
-    ductDoors: "Crystal Aluminium Louvered Sections",
-    acp: "Viva Aluminium Composite Panel (PVDF Coated 4mm)",
-    glassSpec: "Saint Gobain DGU High Performance Low-E",
-    specCode: "SPEC: EN 12150",
-    narrative:
-      "Engineered for harsh coastal ambient conditions adjacent to the international airport corridor. Featuring Saint Gobain acoustic dampening laminated insulated units engineered to absorb aviation decibel frequencies with Hindalco precision systems.",
-    wind: "2.4 kPa (ASTM E330 Test 100% Pass)",
-    thermal: "1.28 W/m²K (CWCT Class A)",
-    stc: "44 dB Acoustic Attenuation",
-    deflection: "< L/240 @ 2.4 kPa Peak Wind",
-    facadeType: "Unitized Stick Curtain Wall & Windows",
-    metallurgy: "AISI 316 Stainless Steel Heavy-Duty Spigots",
-    feAnalysis: "Ansys 2024 Non-Linear Dynamic Stress Verified",
-    image: "/images/project-airport-plaza.png",
-  },
-  {
     id: "paradiso-apartment",
     title: "PARADISO APARTMENT",
     projectName: "Paradiso Apartment",
     typology: "Curtain Wall & Balcony Glazing",
-    badgeLabel: "RESIDENTIAL",
-    categories: ["residential"],
-    elevationBadge: "G+16 FLOORS • 58M ELEVATION",
-    elevation: "G+16 Floors • 58m",
-    area: "6,200 m² Facade & Balustrades",
-    client: "Skyline Waterfront Living",
-    location: "Marine Waterfront Corridor • 6,200 m²",
+    badgeLabel: "COMPLETED",
+    categories: ["completed"],
+    client: "SYAMA DYANMIC DEVELOPERS PVT. LTD",
+    location: "Vyttila, Kochi",
     scope: "Curtain Wall & Balcony Glazing",
-    alloy: "Hindalco 27mm Algerian Series Sliding Windows",
-    ductDoors: "Crystal Aluminium Sections",
-    acp: "Viva Aluminium Composite Panel (Class 1 Fire Rated)",
-    glassSpec: "Saint Gobain 17.52mm Acoustic Toughened Glass",
-    specCode: "SPEC: ISO 9001",
-    narrative:
-      "High-rise waterfront residential tower engineered with marine-grade anodized profiles, frameless acoustic laminated balustrades, and salt-mist resistant multi-point sliding enclosures.",
-    wind: "2.5 kPa Coastal Gust Rating",
-    thermal: "1.24 W/m²K Solar Shield",
-    stc: "43 dB Acoustic Isolation",
-    deflection: "< L/300 Cantilever Balustrades",
-    facadeType: "Frameless Balustrade + Sliding Wall",
-    metallurgy: "Anodized Marine-Grade 6063-T6 Extrusions",
-    feAnalysis: "Point-Load Dynamic Impact FEA Evaluated",
     image: "/images/project-paradiso-apartment.png",
-  },
-  {
-    id: "technopark-phase-3",
-    title: "TECHNOPARK PHASE III",
-    projectName: "Technopark Phase III Building",
-    typology: "Commercial Unitized Curtain Wall",
-    badgeLabel: "LANDMARK",
-    categories: ["landmark", "commercial"],
-    elevationBadge: "G+22 FLOORS • 88M ELEVATION",
-    elevation: "G+22 Floors • 88m",
-    area: "18,500 m² Facade Area",
-    client: "Electronics Technology Parks",
-    location: "Trivandrum • 18,500 m² Facade Area",
-    scope: "Aluminium Glazed Windows, Unitized Walls & Duct Doors",
-    alloy: "Hindalco Architectural Extrusions 34mm Series",
-    ductDoors: "Crystal Aluminium Louvered Enclosures",
-    acp: "Viva Aluminium Composite Panel",
-    glassSpec: "Saint Gobain Solar Control Neutral DGU",
-    specCode: "SPEC: EN 1090-2",
-    narrative:
-      "A commercial monument featuring twin tower unitized modules assembled off-site under stringent ISO 9001 factory conditions with Saint Gobain reflective envelopes and Crystal Aluminium duct sections.",
-    wind: "2.8 kPa Design Wind Pressure",
-    thermal: "1.15 W/m²K Ultra Low Energy",
-    stc: "46 dB Acoustic Dampening",
-    deflection: "< L/200 Under Peak Wind Gusts",
-    facadeType: "Prefabricated Unitized Panels",
-    metallurgy: "Cast-in Serrated Steel Anchors (S355 JR)",
-    feAnalysis: "Seismic Zone III Inter-Story Drift Sim Completed",
-    image: "/images/project-technopark-phase3.png",
   },
   {
     id: "asset-insignia-villa",
     title: "ASSET INSIGNIA VILLA",
     projectName: "Asset Insignia Villa",
     typology: "Custom Architectural Glazing",
-    badgeLabel: "BESPOKE",
-    categories: ["custom", "residential"],
-    elevationBadge: "TRIPLEX RESIDENCE • 12M",
-    elevation: "Triplex Residence • 12m",
-    area: "1,400 m² Fenestration & Louvers",
+    badgeLabel: "COMPLETED",
+    categories: ["completed"],
     client: "Asset Homes",
     location: "Kakkanad, Kochi • Bespoke Villa Enclosure",
     scope: "Aluminium Glazed windows & Duct Doors",
-    alloy: "Hindalco 27mm Algerian Series Sliding Windows & 34mm Series",
-    ductDoors: "Crystal Aluminium Sections",
-    acp: "Viva Aluminium Composite Panel",
-    glassSpec: "Saint Gobain Low-Iron Solar Acoustic Glass",
-    specCode: "SPEC: BESPOKE",
-    narrative:
-      "Custom designed for ultra-luxury residential living. Zero-threshold flush drainage tracks with Saint Gobain acoustic glazing and custom Viva ACP accents.",
-    wind: "1.8 kPa High Velocity Rain Resistance",
-    thermal: "0.95 W/m²K Passive Enclosure",
-    stc: "43 dB High Isolation",
-    deflection: "< L/350 High Rigidity Motorized Sashes",
-    facadeType: "Minimal Frame Panoramic Sliders",
-    metallurgy: "Anodized C35 Champagne Bronze Cast Hardware",
-    feAnalysis: "Thermal Simulation ISO 10077-2 Validated",
     image: "/images/project-asset-insignia-villa.png",
   },
   {
@@ -384,28 +276,11 @@ export const PROJECTS: ProjectItem[] = [
     title: "ARTECH AVANTHIKA",
     projectName: "Artech Avanthika",
     typology: "Precision Facade Glazing",
-    badgeLabel: "DELIVERED",
-    categories: ["residential"],
-    elevationBadge: "G+18 FLOORS • 65M ELEVATION",
-    elevation: "G+18 Floors • 65m",
-    area: "8,900 m² High-Rise Elevation",
+    badgeLabel: "COMPLETED",
+    categories: ["completed"],
     client: "Artech Realtors",
     location: "Vazhuthacaud, Trivandrum • Premium High-Rise",
     scope: "Aluminium Glazed windows & Duct Doors",
-    alloy: "Hindalco 27mm Algerian Series & 34mm Series Openable Windows",
-    ductDoors: "Crystal Aluminium Sections",
-    acp: "Viva Aluminium Composite Panel",
-    glassSpec: "Saint Gobain Solar Neutral Glazing",
-    specCode: "SPEC: CWCT TESTED",
-    narrative:
-      "Combining semi-unitized structural glazing with flush vertical silicone seals. Calibrated to withstand severe monsoonal air and driving rain pressure while preserving crystalline optical quality.",
-    wind: "2.6 kPa Dynamic Wind Pressure",
-    thermal: "1.35 W/m²K Thermal Transmittance",
-    stc: "41 dB Roadside Acoustic Damping",
-    deflection: "< L/250 Under High-Rise Vortex Shedding",
-    facadeType: "Semi-Unitized Structural Glazing",
-    metallurgy: "Hot-Dip Galvanized Structural Brackets",
-    feAnalysis: "Wind Tunnel Tested CWCT Laboratory Standard",
     image: "/images/project-artech-avanthika.png",
   },
   {
@@ -414,63 +289,228 @@ export const PROJECTS: ProjectItem[] = [
     projectName: "Artech Courtyard",
     typology: "Structural Glazing & Aluminium",
     badgeLabel: "COMPLETED",
-    categories: ["residential"],
-    elevationBadge: "G+14 FLOORS • 52M ELEVATION",
-    elevation: "G+14 Floors • 52m",
-    area: "7,400 m² Facade Scope",
+    categories: ["completed"],
     client: "Artech Realtors",
     location: "Kowdiar, Trivandrum • 120 Residences",
     scope: "Aluminium Glazed windows & Duct Doors",
-    alloy:
-      "Hindalco 27mm Algerian Series Sliding Windows & 34mm Series Openable Windows",
-    ductDoors: "Crystal Aluminium Sections",
-    acp: "Viva Aluminium Composite Panel",
-    glassSpec: "Saint Gobain Double Glazed Neutral",
-    specCode: "SPEC: ISO 14001",
-    narrative:
-      "Innovative dual-skin configuration with integrated solar shading aerofoils that diminish interior HVAC load by 34%. Includes sound-damped terrace sliding fenestration with multi-point perimeter locks.",
-    wind: "2.3 kPa Rated Resistance",
-    thermal: "1.22 W/m²K Energy Efficient",
-    stc: "42 dB Noise Reduction",
-    deflection: "< L/220 Wind Deflection Compliance",
-    facadeType: "Dual-Skin Aluminium Curtain Wall",
-    metallurgy: "Stainless Steel Tension Rods & Cleats",
-    feAnalysis: "Solar Heat Gain CFD Computational Modeling",
     image: "/images/project-artech-courtyard.png",
   },
   {
     id: "kalyan-heritage",
-    title: "KALYAN HERITAGE APARTMENTS",
+    title: "KALYAN HERITAGE",
     projectName: "Kalyan Heritage Apartments",
     typology: "Aluminium Glazed windows & Duct Doors",
-    badgeLabel: "LANDMARK",
-    categories: ["landmark", "residential"],
-    elevationBadge: "G+26 FLOORS • 104M ELEVATION",
-    elevation: "G+26 Floors • 104m",
-    area: "14,200 m² High-Rise Envelope",
-    client: "Kalyan Developers",
+    badgeLabel: "COMPLETED",
+    categories: ["completed"],
+    client: "Kalyan Homes",
     location: "Punkunnam, Thrissur",
     scope: "Aluminium Glazed windows & Duct Doors",
-    alloy:
-      "Hindalco 27mm Algerian Series Sliding Windows & 34mm Series Openable Windows",
-    ductDoors: "Crystal Aluminium Sections",
-    acp: "Viva Aluminium Composite Panel",
-    glassSpec: "Saint Gobain",
-    specCode: "SPEC: EN 1090-2 / ISO 9001",
-    narrative:
-      "Monolithic landmark high-rise development in Thrissur engineered with premium Hindalco 27mm Algerian series sliding systems, 34mm series openable fenestration, Crystal Aluminium duct doors, and Saint Gobain glass envelopes with Viva ACP cladding panels.",
-    wind: "3.2 kPa Cyclonic Wind Velocity",
-    thermal: "1.18 W/m²K Superior Solar Attenuation",
-    stc: "46 dB Acoustic Dampening",
-    deflection: "< L/250 Architectural Wind Deflection",
-    facadeType: "Aluminium Glazed Windows & Architectural Envelope",
-    metallurgy: "Heavy-Duty Stainless Steel Cleats & High-Tensile Anchor Fasteners",
-    feAnalysis: "Wind Boundary Layer Tunnel & Dynamic FEA Approved",
     image: "/images/project-kalyan-heritage.png",
   },
+  {
+    id: "asset-celeste-flats-villas",
+    title: "ASSET CELESTE FLATS & VILLAS",
+    projectName: "ASSET CELESTE FLATS & VILLAS",
+    typology: "Ongoing Project",
+    badgeLabel: "ONGOING",
+    categories: ["ongoing"],
+    client: "ASSET HOMES Pvt. Ltd.",
+    location: "MADHAVANPADY, KOTTAYAM",
+    scope: "ALUMINIUM GLAZED DOORS & WINDOWS",
+    image: "/images/assethomes.jpeg",
+  },
+  {
+    id: "hotel-tranfit",
+    title: "HOTEL TRANFIT",
+    projectName: "HOTEL TRANFIT",
+    typology: "Ongoing Project",
+    badgeLabel: "ONGOING",
+    categories: ["ongoing"],
+    client: "THE MAMMUS GROUP",
+    location: "PALAKKADU",
+    scope:
+      "CURTAIN WALL GLAZING, STRUCTURAL GLAZING, AUTOMATIC SLIDING DOOR, uPVC WINDOWS, GLASS & METAL HANDRAILS",
+    image: "/images/mammus.jpeg",
+  },
+  {
+    id: "chinmaya-campus",
+    title: "CHINMAYA CAMPUS",
+    projectName: "CHINMAYA CAMPUS",
+    typology: "Ongoing Project",
+    badgeLabel: "ONGOING",
+    categories: ["ongoing"],
+    client: "CHINMAYA VISWAVIDYAPEETH",
+    location: "ONAKKOOR, PIRAVOM",
+    scope:
+      "GLASS HANDRAILS, uPVC DOORS & WINDOWS, TAVIC SLIME FRAMED PREMIUM OFFICE PARTITIONS & DOORS",
+    image: "/images/Chinmaya.jpeg",
+  },
+  {
+    id: "orchid-springs",
+    title: "ORCHID SPRINGS",
+    projectName: "ORCHID SPRINGS",
+    typology: "Ongoing Project",
+    badgeLabel: "ONGOING",
+    categories: ["ongoing"],
+    client: "R-FIVE CONSTRUCTIONS",
+    location: "TRIVANDRUM",
+    scope: "ALUMINIUM GLAZED DOORS & WINDOWS",
+    image: "/images/Rfive.jpeg",
+  },
+  {
+    id: "tida-healers-heaven",
+    title: "TIDA-HEALERS HEAVEN",
+    projectName: "TIDA-HEALERS HEAVEN",
+    typology: "Ongoing Project",
+    badgeLabel: "ONGOING",
+    categories: ["ongoing"],
+    client: "IMA",
+    location: "THALASSERY",
+    scope: "METAL HANDRAILS",
+    image: "/images/Ima.jpeg",
+  },
+  {
+    id: "malabar-orchid-park",
+    title: "MALABAR ORCHID PARK",
+    projectName: "MALABAR ORCHID PARK",
+    typology: "Completed Project",
+    badgeLabel: "COMPLETED",
+    categories: ["completed"],
+    client: "MALABAR DEVELOPERS Pvt. Ltd.",
+    location: "PEYAD, TVM",
+    scope: "ALUMINIUM GLAZED DOORS & WINDOWS",
+    image: "/images/Malabar.jpeg",
+  },
+  {
+    id: "oxygen-corporate-office-showroom",
+    title: "OXYGEN CORPORATE OFFICE & SHOWROOM",
+    projectName: "OXYGEN CORPORATE OFFICE & SHOWROOM",
+    typology: "Completed Project",
+    badgeLabel: "COMPLETED",
+    categories: ["completed"],
+    client: "OXYGEN CORPORATE OFFICE",
+    location: "NAGAMPADOM, KOTTAYAM",
+    scope:
+      "FRAMELESS OFFICE PARTITIONS, ALUMINIUM & UPVC DOORS & WINDOWS",
+    image: "/images/Oxygen.jpeg",
+  },
+  {
+    id: "bless-retirement-living",
+    title: "BLESS RETIREMENT LIVING",
+    projectName: "BLESS RETIREMENT LIVING",
+    typology: "Completed Project",
+    badgeLabel: "COMPLETED",
+    categories: ["completed"],
+    client: "BLESS HOMES Pvt. Ltd.",
+    location: "ALUVA, COCHIN",
+    scope: "UPVC DOORS & WINDOWS",
+    image: "/images/Bless.jpeg",
+  },
+  {
+    id: "jos-alukkas-golden-ark",
+    title: "JOS ALUKKAS GOLDEN ARK",
+    projectName: "JOS ALUKKAS GOLDEN ARK",
+    typology: "Completed Project",
+    badgeLabel: "COMPLETED",
+    categories: ["completed"],
+    client: "JOS ALUKKAS PROPERTIES",
+    location: "ANAYARA, TRIVANDRUM",
+    scope: "ALUMINIUM GLAZED DOORS, WINDOWS & FRAMELESS GLAZING",
+    image: "/images/Jos Alukkas.jpeg",
+  },
+  {
+    id: "markaz-knowledge-city",
+    title: "MARKAZ KNOWLEDGE CITY",
+    projectName: "MARKAZ KNOWLEDGE CITY",
+    typology: "Completed Project",
+    badgeLabel: "COMPLETED",
+    categories: ["completed"],
+    client: "TALENMARK DEVELOPERS PVT. LTD.",
+    location: "KAITHAPOYIL, CALICUT",
+    scope: "ALUMINIUM GLAZED DOORS",
+    image: "/images/Talenmark Developers.jpeg",
+  },
+  {
+    id: "line-hotel",
+    title: "LINE HOTEL",
+    projectName: "LINE HOTEL",
+    typology: "Completed Project",
+    badgeLabel: "COMPLETED",
+    categories: ["completed"],
+    client: "KOSAMATTOM GROUP",
+    location: "KUDAYAMPADY, KOTTAYAM",
+    scope: "ALUMINIUM GLAZED WINDOWS",
+    image: "/images/Kossamattan.jpeg",
+  },
+  {
+    id: "kalyan-courtyard",
+    title: "KALYAN COURTYARD",
+    projectName: "KALYAN COURTYARD",
+    typology: "Completed Project",
+    badgeLabel: "COMPLETED",
+    categories: ["completed"],
+    client: "KALYAN HOMES",
+    location: "CALICUT",
+    scope: "ALUMINIUM GLAZED, WINDOWS",
+    image: "/images/kalyanhomes.jpeg",
+  }
 ];
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
+  {
+    id: "inauguration-ribbon",
+    title: "SAG Facility Inauguration",
+    subtitle: "Ribbon-Cutting Ceremony • Kidangoor Operations Launch",
+    image: "/images/gallery-inauguration-ribbon.jpg",
+    colSpan: "md:col-span-4",
+    heightClass: "h-80",
+    imagePosition: "object-[center_20%]",
+  },
+  {
+    id: "inauguration-lamp",
+    title: "SAG Inaugural Lamp Lighting",
+    subtitle: "Traditional Opening Ceremony • Leadership & Guests",
+    image: "/images/gallery-inauguration-lamp.jpg",
+    colSpan: "md:col-span-4",
+    heightClass: "h-80",
+    imagePosition: "object-[center_20%]",
+  },
+  {
+    id: "fabrication-facility",
+    title: "SAG CNC Fabrication & Engineering Floor",
+    subtitle: "Precision Aluminium Machining & Profile Assembly",
+    image: "/images/gallery-fabrication-facility.jpg",
+    colSpan: "md:col-span-4",
+    heightClass: "h-80",
+    imagePosition: "object-center",
+  },
+  {
+    id: "georgian-bar-dgu-doors",
+    title: "Georgian Bar DGU Sliding & Hinged Doors",
+    subtitle: "Double Glazed Unit (DGU) • Precision Georgian Bar Fenestration",
+    image: "/images/gallery-georgian-bar-dgu.jpg",
+    colSpan: "md:col-span-12",
+    heightClass: "h-72 sm:h-96 lg:h-[600px]",
+    imagePosition: "object-center",
+  },
+  {
+    id: "poozhikalayil-agencies",
+    title: "Poozhikalayil Agencies Facade",
+    subtitle: "ACP Cladding, Architectural Louvers & Glazed Fenestration",
+    image: "/images/gallery-poozhikalayil-agencies.jpg",
+    colSpan: "md:col-span-6",
+    heightClass: "min-h-[380px]",
+    imagePosition: "object-center",
+  },
+  {
+    id: "recon-energy-india",
+    title: "Recon Energy India Pvt. Ltd.",
+    subtitle: "ACP Cladding Canopy & Frameless Structural Glass Storefront",
+    image: "/images/gallery-recon-energy.jpg",
+    colSpan: "md:col-span-6",
+    heightClass: "min-h-[380px]",
+    imagePosition: "object-center",
+  },
   {
     id: "milestone-handover",
     title: "SAG Project Milestone Handover",
@@ -502,34 +542,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     image: "/images/gallery-facility-commissioning.png",
     colSpan: "md:col-span-7",
     heightClass: "min-h-[380px]",
-  },
-  {
-    id: "inauguration-ribbon",
-    title: "SAG Facility Inauguration",
-    subtitle: "Ribbon-Cutting Ceremony • Kidangoor Operations Launch",
-    image: "/images/gallery-inauguration-ribbon.jpg",
-    colSpan: "md:col-span-4",
-    heightClass: "h-80",
-    imagePosition: "object-[center_20%]",
-  },
-  {
-    id: "inauguration-lamp",
-    title: "SAG Inaugural Lamp Lighting",
-    subtitle: "Traditional Opening Ceremony • Leadership & Guests",
-    image: "/images/gallery-inauguration-lamp.jpg",
-    colSpan: "md:col-span-4",
-    heightClass: "h-80",
-    imagePosition: "object-[center_20%]",
-  },
-  {
-    id: "fabrication-facility",
-    title: "SAG CNC Fabrication & Engineering Floor",
-    subtitle: "Precision Aluminium Machining & Profile Assembly",
-    image: "/images/gallery-fabrication-facility.jpg",
-    colSpan: "md:col-span-4",
-    heightClass: "h-80",
-    imagePosition: "object-center",
-  },
+  }
 ];
 
 export const TESTIMONIALS: Testimonial[] = [

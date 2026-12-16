@@ -13,10 +13,8 @@ type FilterOption = "all" | ProjectCategory;
 
 const FILTER_TABS: { label: string; value: FilterOption }[] = [
   { label: "ALL PROJECTS", value: "all" },
-  { label: "COMMERCIAL", value: "commercial" },
-  { label: "RESIDENTIAL", value: "residential" },
-  { label: "LANDMARK", value: "landmark" },
-  { label: "BESPOKE", value: "custom" },
+  { label: "ONGOING", value: "ongoing" },
+  { label: "COMPLETED", value: "completed" },
 ];
 
 export function PortfolioShowcase({
@@ -44,7 +42,7 @@ export function PortfolioShowcase({
       filteredProjects.map((p) => ({
         image: p.image,
         title: p.title,
-        meta: `${p.typology} • ${p.location}`,
+        meta: p.location,
       })),
     [filteredProjects]
   );
@@ -143,10 +141,6 @@ export function PortfolioShowcase({
                       <span className="absolute top-3 right-3 bg-[#dfc89f] text-[#0c0f17] font-tech text-[10px] px-3 py-1 font-bold border border-[#ebd5ab] tracking-widest uppercase shadow-md transition-transform duration-300 group-hover:-translate-y-0.5">
                         {project.badgeLabel}
                       </span>
-                      <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2 bg-black/65 backdrop-blur-md px-2.5 py-1 border border-white/10 text-[10px] font-tech text-[#ebd5ab] uppercase tracking-wider w-fit max-w-[calc(100%-1.5rem)]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#dfc89f] animate-pulse shrink-0" />
-                        <span className="truncate">{project.elevationBadge}</span>
-                      </div>
                     </button>
 
                     <button
@@ -161,14 +155,11 @@ export function PortfolioShowcase({
                   </div>
 
                   <div className="p-5 sm:p-6 flex flex-col justify-between flex-1 gap-4">
-                    <div className="flex items-start justify-between gap-3 py-0.5">
+                    <div className="flex items-center justify-between gap-3 py-0.5">
                       <div className="min-w-0">
                         <h2 className="font-architectural text-xl sm:text-2xl uppercase text-white font-medium group-hover:text-[#f5e6c8] transition-colors tracking-wide truncate">
                           {project.title}
                         </h2>
-                        <span className="block font-tech text-xs text-[#94a3b8] uppercase tracking-wider mt-1 truncate">
-                          {project.typology}
-                        </span>
                       </div>
                       <button
                         type="button"
@@ -182,9 +173,6 @@ export function PortfolioShowcase({
                     </div>
                     <div className="pt-3.5 border-t border-[#1f2a3e]/80 flex items-center justify-between gap-3 text-[11px] font-tech text-[#cbd5e1]">
                       <span className="truncate">{project.client}</span>
-                      <span className="text-[#dfc89f] shrink-0">
-                        {project.area}
-                      </span>
                     </div>
                   </div>
                 </article>

@@ -90,7 +90,7 @@ export default function HomePage() {
                 Since our inception, we have continuously evolved to meet the changing demands of
                 the industry through advanced engineering, scientific design and modern glazing technologies.
               </p>
-              <p className="font-sans-body text-sm text-[#475569] leading-relaxed font-normal">
+              <p className="font-sans-body text-base text-[#334155] leading-relaxed font-normal">
                 Our commitment lies in developing and delivering innovative aluminium glazing solutions
                 using state-of-the-art systems and premium materials, transforming architectural concepts into
                 remarkable structures that define a new era of design, performance and aesthetics.
@@ -125,16 +125,13 @@ export default function HomePage() {
             <Reveal direction="left" delay={140} className="lg:col-span-7 relative">
               <div className="relative w-full aspect-[4/3] sm:aspect-[16/11] lg:aspect-auto lg:h-[520px] overflow-hidden border border-slate-200/90 shadow-2xl bg-slate-900 group">
                 <Image
-                  src="/images/house pic.jpeg"
+                  src="/images/update.jpeg"
                   alt="Primary Terminal Modern Architectural Complex Facade"
                   fill
                   sizes="(max-width: 1024px) 100vw, 58vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  className="object-cover object-right-top origin-top-right transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/15 to-transparent pointer-events-none" />
-                <div className="absolute top-4 left-4 px-3 py-1 bg-[#0c0f17]/90 backdrop-blur-md border border-[#dfc89f]/40 text-[#f5e6c8] font-tech text-[10px] tracking-[0.2em] uppercase font-semibold transition-transform duration-500 group-hover:translate-x-1">
-                  Primary Terminal Concourse
-                </div>
               </div>
             </Reveal>
           </div>
@@ -271,18 +268,12 @@ export default function HomePage() {
                     <span className="absolute top-3 right-3 bg-[#dfc89f] text-[#0c0f17] font-tech text-[10px] px-2.5 py-1 font-bold tracking-widest uppercase transition-transform duration-300 group-hover:-translate-y-0.5">
                       {project.badgeLabel}
                     </span>
-                    <span className="absolute bottom-3 left-3 bg-black/70 backdrop-blur-md px-2.5 py-1 border border-white/10 font-tech text-[10px] text-[#ebd5ab] uppercase tracking-wider">
-                      {project.elevationBadge}
-                    </span>
                   </div>
                   <div className="p-5 flex items-center justify-between gap-4 flex-1">
                     <div className="min-w-0">
                       <h3 className="font-architectural text-xl uppercase text-white group-hover:text-[#f5e6c8] transition-colors truncate">
                         {project.title}
                       </h3>
-                      <span className="font-tech text-[11px] text-[#94a3b8] uppercase tracking-wider block mt-1 truncate">
-                        {project.typology}
-                      </span>
                     </div>
                     <ArrowRight className="w-4 h-4 text-[#dfc89f] shrink-0 group-hover:translate-x-1.5 transition-transform duration-300" />
                   </div>
