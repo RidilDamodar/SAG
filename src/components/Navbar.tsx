@@ -125,7 +125,7 @@ export function Navbar() {
             onClick={() => setDrawerOpen((prev) => !prev)}
             className="lg:hidden min-w-[40px] min-h-[40px] flex items-center justify-center text-slate-800 hover:text-[#0c0f17] bg-white/65 hover:bg-white/95 border border-slate-900/12 rounded-lg shadow-xs transition-all duration-200 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8c6b32]/60"
           >
-            <span className="transition-transform duration-300">
+            <span className={`transition-transform duration-300 ${drawerOpen ? "rotate-90" : "rotate-0"}`}>
               {drawerOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </span>
           </button>

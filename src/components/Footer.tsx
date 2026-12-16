@@ -85,41 +85,41 @@ export function Footer() {
               </div>
               <a
                 href={SITE_META.phoneHref}
-                className="text-[#94a3b8] hover:text-[#dfc89f] transition-colors flex items-center gap-2.5 w-fit py-0.5"
+                className="group text-[#94a3b8] hover:text-[#dfc89f] hover:translate-x-1 transition-all duration-200 flex items-center gap-2.5 w-fit py-0.5"
               >
-                <Phone className="w-4 h-4 text-[#dfc89f] shrink-0" />
+                <Phone className="w-4 h-4 text-[#dfc89f] shrink-0 transition-transform duration-200 group-hover:scale-110" />
                 <span>{SITE_META.phoneDisplay}</span>
               </a>
               <a
                 href={SITE_META.secondaryPhoneHref}
-                className="text-[#94a3b8] hover:text-[#dfc89f] transition-colors flex items-center gap-2.5 w-fit py-0.5"
+                className="group text-[#94a3b8] hover:text-[#dfc89f] hover:translate-x-1 transition-all duration-200 flex items-center gap-2.5 w-fit py-0.5"
               >
-                <Phone className="w-4 h-4 text-[#dfc89f] shrink-0" />
+                <Phone className="w-4 h-4 text-[#dfc89f] shrink-0 transition-transform duration-200 group-hover:scale-110" />
                 <span>{SITE_META.secondaryPhoneDisplay}</span>
               </a>
               <a
                 href={`mailto:${SITE_META.email}`}
-                className="text-[#94a3b8] hover:text-[#dfc89f] transition-colors flex items-center gap-2.5 w-fit py-0.5 break-all"
+                className="group text-[#94a3b8] hover:text-[#dfc89f] hover:translate-x-1 transition-all duration-200 flex items-center gap-2.5 w-fit py-0.5 break-all"
               >
-                <Mail className="w-4 h-4 text-[#dfc89f] shrink-0" />
+                <Mail className="w-4 h-4 text-[#dfc89f] shrink-0 transition-transform duration-200 group-hover:scale-110" />
                 <span>{SITE_META.email}</span>
               </a>
               <a
                 href={SITE_META.websiteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#94a3b8] hover:text-[#dfc89f] transition-colors flex items-center gap-2.5 w-fit py-0.5"
+                className="group text-[#94a3b8] hover:text-[#dfc89f] hover:translate-x-1 transition-all duration-200 flex items-center gap-2.5 w-fit py-0.5"
               >
-                <Globe className="w-4 h-4 text-[#dfc89f] shrink-0" />
+                <Globe className="w-4 h-4 text-[#dfc89f] shrink-0 transition-transform duration-200 group-hover:scale-110" />
                 <span>{SITE_META.websiteDisplay}</span>
               </a>
               <a
                 href={SITE_META.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#94a3b8] hover:text-[#dfc89f] transition-colors flex items-center gap-2.5 w-fit py-0.5"
+                className="group text-[#94a3b8] hover:text-[#dfc89f] hover:translate-x-1 transition-all duration-200 flex items-center gap-2.5 w-fit py-0.5"
               >
-                <Camera className="w-4 h-4 text-[#dfc89f] shrink-0" />
+                <Camera className="w-4 h-4 text-[#dfc89f] shrink-0 transition-transform duration-200 group-hover:scale-110" />
                 <span>Instagram: {SITE_META.instagramHandle}</span>
               </a>
             </div>
